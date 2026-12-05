@@ -490,6 +490,7 @@ hr {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 14px;
   font-size: 13px;
   margin-top: 4px;
 }
@@ -513,14 +514,6 @@ hr {
 .pub-link:hover {
   color: var(--fg);
   text-decoration: underline;
-}
-
-.pub-link + .pub-link::before {
-  content: "·";
-  color: var(--muted);
-  margin: 0 8px;
-  display: inline-block;
-  text-decoration: none;
 }
 
 /* Text-only Tools list */

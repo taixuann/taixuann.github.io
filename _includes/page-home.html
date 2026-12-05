@@ -6,13 +6,12 @@
   <div>
     {% if site.author.name and site.author.name != '' %}<h1>{{ site.author.name }}</h1>{% endif %}
     {% if site.author.role and site.author.role != '' %}<p class="profile-role">{{ site.author.role }}</p>{% endif %}
-    {% if site.author.education != '' or site.author.location != '' %}<p class="profile-meta">{% if site.author.education and site.author.education != '' %}{{ site.author.education }}{% endif %}{% if site.author.education != '' and site.author.location != '' %} · {% endif %}{% if site.author.location and site.author.location != '' %}{{ site.author.location }}{% endif %}</p>{% endif %}
+    {% if site.author.education != '' or site.author.location != '' %}<p class="profile-meta">{% if site.author.education and site.author.education != '' %}{{ site.author.education }}{% endif %}{% if site.author.education != '' and site.author.location != '' %}, {% endif %}{% if site.author.location and site.author.location != '' %}{{ site.author.location }}{% endif %}</p>{% endif %}
     <p class="profile-links">
-      {%- assign has_link = false -%}
-      {%- if site.author.email and site.author.email != '' -%}<a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>{%- assign has_link = true -%}{%- endif -%}
-      {%- if site.author.cv and site.author.cv != '' -%}{% if has_link %} · {% endif %}<a href="{{ site.author.cv | relative_url }}">{{ t.navigation.cv }}</a>{%- assign has_link = true -%}{%- endif -%}
-      {%- if site.author.github and site.author.github != '' -%}{% if has_link %} · {% endif %}<a href="{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>{%- assign has_link = true -%}{%- endif -%}
-      {%- if site.author.linkedin and site.author.linkedin != '' -%}{% if has_link %} · {% endif %}<a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{%- endif -%}
+      {%- if site.author.email and site.author.email != '' -%}<a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>{%- endif -%}
+      {%- if site.author.cv and site.author.cv != '' -%}<a href="{{ site.author.cv | relative_url }}">{{ t.navigation.cv }}</a>{%- endif -%}
+      {%- if site.author.github and site.author.github != '' -%}<a href="{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>{%- endif -%}
+      {%- if site.author.linkedin and site.author.linkedin != '' -%}<a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{%- endif -%}
     </p>
   </div>
 </div>
@@ -29,9 +28,30 @@
 
 {% if articles_only.size > 0 %}
 <h2 class="section-title" id="writing">{{ t.home.writing_title }}</h2>
+<div class="writing-filters" role="group" aria-label="Filter writing by category">
+  <button type="button" class="topic-pill is-active" data-filter="all">All</button>
+  <button type="button" class="topic-pill" data-filter="blog">Blog</button>
+  <button type="button" class="topic-pill" data-filter="news">News</button>
+</div>
 <div class="writing-list">
   {% assign recent_articles = articles_only | sort: 'date' | reverse %}
   {% for entry in recent_articles limit: site.appearance.recent_items_on_home %}{% include writing-entry.html item=entry %}{% endfor %}
 </div>
 <p class="more-link"><a href="{{ t.home.writing_url | relative_url }}">{{ t.home.writing_all_link }}</a></p>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.writing-filters .topic-pill');
+    var items = document.querySelectorAll('.writing-list .writing-item');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        items.forEach(function (item) {
+          var match = filter === 'all' || item.getAttribute('data-category') === filter;
+          item.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
 {% endif %}

@@ -8,7 +8,7 @@
 
 - org: "Laboratory of Advanced Materials and Application (LAMA), USTH"
   period: "Sep 2025 – Present"
-  role: "Research Assistant · Supervisor: Dr. Quyen Van Nguyen"
+  role: "Research Assistant, Supervisor: Dr. Quyen Van Nguyen"
   url: ""
   highlights:
     - "Fabricated electrodeposited **ITO/PDA–H⁺/eC/Cu** asymmetric junctions exhibiting reproducible unipolar volatile threshold switching (**ON/OFF ~ 10³**)."
@@ -16,14 +16,14 @@
 
 - org: "Low-Temperature Cryostat System, LAMA (USTH)"
   period: "Nov 2025 – Mar 2026"
-  role: "Project Group Leader · Supervisor: Dr. Quyen Van Nguyen"
+  role: "Project Group Leader, Supervisor: Dr. Quyen Van Nguyen"
   url: "/entries/low-temperature-cryostat-system/"
   highlights:
     - "Designed and integrated a **modular low-temperature cryostat** with custom PCBs, **±0.4 K** PID control, and **Python 3D FDE** thermal modeling."
 
 - org: "Plasmonic Structures Simulation, USTH"
   period: "Apr 2024 – Jun 2025"
-  role: "Research Assistant · Supervisors: Dr. Hoang Thi Hong Cam, Assoc. Prof. Nguyen Van Quynh"
+  role: "Research Assistant, Supervisors: Dr. Hoang Thi Hong Cam, Assoc. Prof. Nguyen Van Quynh"
   url: "/entries/plasmonic-structures/"
   highlights:
     - "Modeled **Au/Au@Ag nanosphere arrays** using **Lumerical FDTD and HEAT** to analyze optical resonance and photothermal transport."

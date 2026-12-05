@@ -30,7 +30,7 @@
         </div>
       </div>
       {% if tool_desc and tool_desc != '' %}<p class="tool-desc">{{ tool_desc }}</p>{% endif %}
-      {% if tool.tags and tool.tags.size > 0 %}<p class="tool-tags">{{ tool.tags | join: ' · ' }}</p>{% endif %}
+      {% if tool.tags and tool.tags.size > 0 %}<p class="tool-tags">{{ tool.tags | join: ', ' }}</p>{% endif %}
     </article>
   {% endfor %}
 </div>

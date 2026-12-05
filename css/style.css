@@ -93,7 +93,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; text-de
 .profile-photo { width: 148px; height: 148px; aspect-ratio: 1 / 1; flex-shrink: 0; object-fit: cover; object-position: center 20%; border-radius: 50%; }
 .profile-role { font-weight: 600; margin: 4px 0 2px; }
 .profile-meta { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
-.profile-links { font-size: 14px; color: var(--muted); margin: 0; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin: 0; }
 .profile-links a { color: var(--fg); }
 .small { font-size: 15px; }
 .intro-text { font-size: 18px; margin-bottom: 25px; }
