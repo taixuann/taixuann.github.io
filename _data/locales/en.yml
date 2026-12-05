@@ -14,39 +14,37 @@ navigation:
   cv: "CV"
 
 about:
-  - "I am a researcher in Advanced Materials Science and Nanotechnology and a graduate of the University of Science and Technology of Hanoi (USTH), where I graduated as class valedictorian (Rank 1st, GPA 17.01/20.00)."
-  - "My research focuses on physical electronics, interfacial charge dynamics, and biomolecular memristive devices for neuromorphic computing, alongside custom cryogenic instrumentation and open-source research tools."
-  - "Below are my recent publications, open-source research tools, and writing."
+  - "I am a materials science researcher from Hanoi and a graduate of the University of Science and Technology of Hanoi (USTH) in Advanced Materials Science and Nanotechnology (Valedictorian)."
+  - "My work focuses on charge transport at interfaces — how conductive states form, relax, and can be controlled — across protonated polydopamine junctions, low-temperature cryostat instrumentation, and open-source research tools."
+  - "Below are my experience, publications, research tools, and writing."
 
 about_page:
   title: "About me"
-  intro: "Materials Science & Physical Electronics Researcher — Valedictorian, B.S. Advanced Materials Science & Nanotechnology, USTH (Rank 1st, GPA 17.01/20.00)."
+  intro: "Materials Science & Physical Electronics Researcher — B.S. in Advanced Materials Science & Nanotechnology, USTH (Valedictorian)."
   sections:
     - title: "Research overview"
       paragraphs:
-        - "At the Laboratory of Advanced Materials and Application (LAMA, USTH) under the supervision of Dr. Nguyen Van Quyen, I investigate how electrochemical protonation and interfacial chemical states govern unipolar volatile threshold switching in electrodeposited ITO/PDA–H⁺/eC/Cu asymmetric junctions."
-        - "During a visiting research appointment at the Molecular Electronics Lab at Guangdong Technion Israel Institute of Technology (GTIIT), I examined pulsed endurance and transient switching dynamics, demonstrating stable interfacial proton-coupled electron transfer (PCET) volatile threshold switching across >10⁶ pulsed cycles."
-        - "In parallel with device physics, my work emphasizes custom experimental instrumentation and computational modeling: a modular low-temperature cryostat targeting 77–300 K with Python-based 3D FDE transient thermal modeling, Lumerical FDTD and finite-difference optical/photothermal simulations of plasmonic nanosphere arrays, and automated LabVIEW and Python characterization routines for fast-pulse electrical testing."
-        - "I am preparing for doctoral studies starting in Fall 2026, aiming to connect fundamental interfacial physics with functional, bio-realistic neuromorphic hardware."
+        - "I am interested in charge transport at interfaces: how conductive states form, relax, and can be controlled in molecular and thin-film junctions."
+        - "At the Laboratory of Advanced Materials and Application (LAMA, USTH) under Dr. Quyen Van Nguyen, and during a visiting research appointment at the Molecular Electronics Lab (GTIIT), I studied electrodeposited protonated polydopamine junctions (ITO/PDA–H⁺/eC/Cu) that show reproducible unipolar volatile threshold switching across >10⁶ pulsed cycles."
+        - "Alongside device characterization, I build my own experimental and software tools: a modular low-temperature cryostat with Python thermal modeling, plasmonic FDTD/thermal simulations, and open-source utilities like RawView and rstack so AI can handle routine data/workflow steps while I focus on experimental design and physics."
     - title: "Research interests"
       paragraphs:
-        - "Neuromorphic Devices & Volatile Threshold Switching: Organic memristors, unipolar threshold selectors, and bio-realistic physical electronics."
-        - "Interfacial Switching Physics: Proton-coupled electron transfer (PCET), electrochemical protonation, and conductive state relaxation dynamics."
-        - "Cryogenic & Electrical Instrumentation: Variable-temperature transport, custom vacuum/cryostat design, and automated pulse measurement systems."
-        - "Multiphysics Modeling & Simulation: Python finite-difference thermal analysis, FDTD optical modeling, and electrodynamic transport."
+        - "Interfacial Charge Transport & Switching: Proton-coupled electron transfer (PCET), electrochemical protonation, and volatile threshold switching in organic junctions."
+        - "Cryogenic & Electrical Instrumentation: Modular vacuum/cryostat hardware, PID temperature control, and automated pulse characterization."
+        - "Multiphysics Modeling & Research Tooling: Finite-difference thermal analysis, FDTD optical modeling, and reproducible scientific workflows."
     - title: "Education & honors"
       paragraphs:
-        - "B.S. in Advanced Materials Science and Nanotechnology (AMSN), University of Science and Technology of Hanoi (USTH), Oct 2022 – Aug 2026. Graduated as Valedictorian (Rank 1st in major, GPA 17.01/20.00). Thesis: Fabrication and Characterization of Polydopamine-based Crossbar Devices."
+        - "B.S. in Advanced Materials Science and Nanotechnology (AMSN), University of Science and Technology of Hanoi (USTH), Oct 2022 – Aug 2026 (Valedictorian). Thesis: Fabrication and Characterization of Polydopamine-based Crossbar Devices."
         - "Honors & Scholarships: USTH Merit Scholarship (2023–2025), Shaping the Future Initiative Scholarship (2025–2026), Rector's Award of Excellence (2022–2025), and USTH Internship Scholarship (2025–2026)."
     - title: "Publication"
       paragraphs:
         - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Submitted to Nano Letters."
     - title: "Recent updates"
       paragraphs:
-        - "Oct 2026: Submitted doctoral applications for Fall 2026 admission (including NTU MSE)."
-        - "Aug 2026: Graduated as Valedictorian (Rank 1st, GPA 17.01/20.00), B.S. in Advanced Materials Science and Nanotechnology, USTH."
-        - "Jun 2026: Completed visiting research appointment at the Molecular Electronics Lab, GTIIT; demonstrated >10⁶-cycle pulsed endurance in ITO/PDA–H⁺/eC/Cu junctions."
-        - "Feb 2026: Completed design, assembly, and vacuum/cryogenic PID validation (160–300 K) of the modular low-temperature cryostat."
+        - "Oct 2026: Submitted doctoral applications for Fall 2026 admission."
+        - "Aug 2026: Graduated as Valedictorian, B.S. in Advanced Materials Science and Nanotechnology, USTH."
+        - "Jun 2026: Completed visiting research appointment at the Molecular Electronics Lab, GTIIT."
+        - "Feb 2026: Completed design, assembly, and cryogenic PID validation of the modular low-temperature cryostat."
 
 home:
   about_title: "About"

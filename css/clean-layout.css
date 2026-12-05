@@ -188,23 +188,37 @@ hr {
 }
 
 .exp-list {
-  background: var(--bg);
-  border-top: 1px solid var(--border);
-  margin-bottom: 10px;
+  position: relative;
+  padding-left: 24px;
+  margin: 12px 0 18px;
+  border-left: 1.5px solid var(--border);
 }
 
 .exp-item {
-  display: grid;
-  grid-template-columns: 155px minmax(0, 1fr);
-  gap: 20px;
-  padding: 18px 10px;
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  padding: 0 0 22px;
+}
+
+.exp-item:last-child {
+  padding-bottom: 4px;
+}
+
+.exp-item::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--fg-soft);
 }
 
 .exp-period {
-  font: 13px/1.5 var(--mono);
+  font: 12px/1.4 var(--mono);
   color: var(--muted);
-  white-space: nowrap;
+  margin-bottom: 3px;
 }
 
 .exp-body {
@@ -215,7 +229,7 @@ hr {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .exp-role {
@@ -244,18 +258,9 @@ hr {
   margin: 0;
 }
 
-@media (max-width: 680px) {
-  .exp-item {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 16px 0;
-  }
-}
-
 /* Publications list */
 .pub-list {
   background: var(--bg);
-  border-top: 1px solid var(--border);
   margin-bottom: 10px;
 }
 
@@ -264,8 +269,7 @@ hr {
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  padding: 20px 10px;
-  border-bottom: 1px solid var(--border);
+  padding: 12px 0 18px;
 }
 
 .pub-item.pub-no-figure {
@@ -379,12 +383,10 @@ hr {
 /* Text-only Tools list */
 .tools-list {
   background: var(--bg);
-  border-top: 1px solid var(--border);
 }
 
 .tool-item {
-  padding: 18px 10px;
-  border-bottom: 1px solid var(--border);
+  padding: 12px 0 18px;
 }
 
 .tool-header {
