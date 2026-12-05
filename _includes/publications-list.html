@@ -9,14 +9,25 @@
     {% else %}
       {% assign pub_venue = pub.venue_en %}
     {% endif %}
+    {% if pub.pdf and pub.pdf != '' %}
+      {% assign pub_primary_url = pub.pdf | relative_url %}
+    {% elsif pub.doi and pub.doi != '' %}
+      {% assign pub_primary_url = pub.doi %}
+    {% elsif pub.preprint and pub.preprint != '' %}
+      {% assign pub_primary_url = pub.preprint %}
+    {% else %}
+      {% assign pub_primary_url = '' %}
+    {% endif %}
     <article class="pub-item{% unless pub.figure and pub.figure != '' %} pub-no-figure{% endunless %}">
       {% if pub.figure and pub.figure != '' %}
         <div class="pub-figure">
+          {% if pub_primary_url != '' %}<a href="{{ pub_primary_url }}" target="_blank" rel="noopener">{% endif %}
           <img src="{{ pub.figure | relative_url }}" alt="{{ pub.figure_alt | default: pub.title }}" loading="lazy">
+          {% if pub_primary_url != '' %}</a>{% endif %}
         </div>
       {% endif %}
       <div class="pub-meta">
-        <h3 class="pub-title">{{ pub.title }}</h3>
+        <h3 class="pub-title">{% if pub_primary_url != '' %}<a href="{{ pub_primary_url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
         {% if pub.authors and pub.authors.size > 0 %}
           <p class="pub-authors">
             {%- for author in pub.authors -%}

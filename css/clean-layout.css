@@ -244,6 +244,18 @@ hr {
   margin-bottom: 4px;
 }
 
+.pub-authors a {
+  color: var(--fg-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 2px;
+}
+
+.pub-authors a:hover {
+  color: var(--fg);
+  text-decoration-color: var(--accent);
+}
+
 .pub-author-self {
   font-weight: 700;
   text-decoration: underline;
