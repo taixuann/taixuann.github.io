@@ -7,102 +7,86 @@ slug: polydopamine-crossbar-devices
 permalink: /vi/entries/polydopamine-crossbar-devices/
 date: 2026-06-01
 year: 2026
-image: "/images/projects/pda/pda_hero_summary.png"
-thumbnail: "/images/projects/pda/pda_hero_summary.png"
-cover: "/images/projects/pda/pda_hero_summary.png"
-cover_alt: "Tổng quan kết quả thực nghiệm linh kiện memristor crossbar nền polydopamine"
-thumbnail_alt: "Tổng quan thực nghiệm linh kiện crossbar polydopamine"
+image: "/images/projects/pda/pda_graphical_abstract.png"
+thumbnail: "/images/projects/pda/pda_graphical_abstract.png"
+cover: "/images/projects/pda/pda_graphical_abstract.png"
+cover_alt: "Tóm tắt đồ họa cơ chế chuyển mạch khả biến điều khiển bởi điện trường trong chuyển tiếp bất đối xứng polydopamine proton hóa"
+thumbnail_alt: "Tóm tắt đồ họa memristor crossbar polydopamine proton hóa"
 label: "DỰ ÁN"
-role: "Trợ lý nghiên cứu | Tác giả chính / Trưởng nhóm thực nghiệm (09/2025 – Hiện tại)"
-technologies: [Memristor, Điện trùng hợp màng mỏng, Phần cứng mô phỏng thần kinh, Đặc trưng hóa điện học, Tự động hóa LabVIEW]
+role: "Trợ lý nghiên cứu | Tác giả đầu tiên / Trưởng nhóm thực nghiệm (09/2025 – Hiện tại)"
+technologies: [Polydopamine proton hóa, Memristor khả biến, Điện hóa học, XPS & AFM, Đo xung tốc độ cao]
 code: ""
 demo: ""
 paper: "/vi/entries/pcet-polydopamine-crossbars/"
-excerpt: "Làm sáng tỏ cơ chế truyền electron ghép cặp proton (PCET) tại bề mặt tiếp xúc nhằm điều biến độ dẻo khớp thần kinh tương tự trong các chuyển tiếp memristor crossbar polyme sinh học kích thước nano."
+excerpt: "Chuyển mạch ngưỡng khả biến phụ thuộc cực tính dưới tác dụng điện trường trong chuyển tiếp bất đối xứng siêu mỏng (23 nm) ITO/PDA–H⁺/eC/Cu với điện áp ngưỡng ~0,6 V, năng lượng chuyển mạch ~300 pJ và độ bền >10⁶ chu kỳ."
 ---
 
 ## Tổng quan dự án
 
-Polydopamine (PDA) là một polyme mô phỏng sinh học thể hiện khả năng dẫn điện tử và dẫn proton ghép cặp. Trong dự án này, chúng tôi thiết kế, chế tạo và đặc trưng hóa các linh kiện crossbar màng mỏng nhằm làm sáng tỏ cơ chế **truyền electron ghép cặp proton (PCET)** tại bề mặt tiếp xúc, cơ sở cho việc điều biến điện trở tương tự và mô phỏng khớp thần kinh sinh học.
+Dự án này nghiên cứu hiện tượng chuyển mạch độ dẫn khả biến (volatile) phụ thuộc cực tính dưới tác dụng của điện trường trong các chuyển tiếp crossbar rắn bất đối xứng (`ITO/PDA–H⁺/eC/Cu`, kích thước 200 × 200 µm²), gồm lớp polydopamine proton hóa (`PDA–H⁺`) siêu mỏng (~23 nm) kẹp giữa điện cực đáy indium tin oxide (`ITO`) và điện cực trên carbon/đồng bốc bay chùm tia điện tử (`eC/Cu`). Trong khi các chuyển tiếp `ITO/PDA/eC/Cu` nguyên chất không chuyển mạch, quá trình proton hóa điện hóa có kiểm soát kích hoạt chuyển mạch ngưỡng khả biến đơn cực lặp lại tốt chỉ khi đặt thế dương lên điện cực trên.
 
-![Tổng quan kết quả thực nghiệm](/images/projects/pda/pda_hero_summary.png)
-
-## Câu hỏi nghiên cứu cốt lõi
-
-- Động lực học proton dưới tác dụng của điện trường chi phối ngưỡng chuyển mạch điện trở khả biến (volatile) và không khả biến (non-volatile) cũng như độ ổn định lưu giữ trong màng mỏng polydopamine kích thước nano như thế nào?
-- Các trạng thái proton hóa và chuyển đổi oxi hóa–khử quinone/catechol có thể được khai thác để mô phỏng các chỉ số độ dẻo khớp thần kinh sinh học với công suất thấp và độ bền chu kỳ cao hay không?
+![Tóm tắt đồ họa](/images/projects/pda/pda_graphical_abstract.png)
+*Tổng quan cấu trúc chuyển tiếp bất đối xứng `ITO/PDA–H⁺/eC/Cu` và cơ chế chuyển mạch khả biến do dịch chuyển proton tại bề mặt tiếp xúc.*
 
 ## Vai trò nghiên cứu & Hướng dẫn
 
-- **Vai trò chính:** Trợ lý nghiên cứu | Tác giả chính / Trưởng nhóm thực nghiệm (09/2025 – Hiện tại)
+- **Vai trò chính:** Trợ lý nghiên cứu | Tác giả đầu tiên / Trưởng nhóm thực nghiệm (09/2025 – Hiện tại)
 - **Phòng thí nghiệm:** Phòng thí nghiệm Vật liệu tiên tiến và Ứng dụng (LAMA), Trường Đại học Khoa học và Công nghệ Hà Nội (USTH)
 - **Giảng viên hướng dẫn:** TS. Nguyễn Văn Quyền
 - **Học giả thỉnh giảng:** Phòng thí nghiệm Điện tử Phân tử, Viện Công nghệ Technion – Quảng Đông (GTIIT), Trung Quốc (06/2026)
 
 ---
 
-## 1. Chế tạo & Kiến trúc linh kiện
+## 1. Điện trùng hợp, Proton hóa & Kiến trúc linh kiện
 
-- **Lắng đọng lớp hoạt tính:** Chế tạo các chuyển tiếp crossbar màng mỏng (Au/PDA/Pt) bằng phương pháp điện trùng hợp thế tĩnh có kiểm soát của polydopamine trên các điện cực đáy tạo mẫu bằng quang khắc.
-- **Kim loại hóa điện cực:** Bốc bay chùm tia điện tử các tiếp xúc kim loại trơ phía trên (Pt, Au) tạo nên các chuyển tiếp crossbar với độ đồng đều bề dày dưới micromet.
+- **Lắng đọng màng nguyên chất:** Điện trùng hợp thế động dopamine trên điện cực đáy ITO tạo mẫu (bề rộng 200 µm) bằng cách quét thế giữa −0,5 V và +0,5 V so với SCE trong 10 chu kỳ, thu được màng PDA dày ~24,20 nm.
+- **Proton hóa có kiểm soát:** Đo dòng theo thời gian (chronoamperometry) trong dung dịch 0,1 M HCl + 0,1 M KCl (pH ~ 3) ở +0,25 V trong 60 s (2,73 µC/cm²), chuyển hóa các vị trí amine thành nhóm cho proton (`−NH₃⁺` / `−NH₂⁺−`) với bề dày màng ~23,29 nm.
+- **Tạo điện cực trên:** Bốc bay chùm tia điện tử qua mặt nạ che gồm 10 nm carbon (`eC` ở tốc độ 0,1 Å/s) tiếp theo là 50 nm `Cu` (ở tốc độ 0,5 Å/s), tạo các chuyển tiếp crossbar 200 × 200 µm².
 
----
-
-## 2. Chuyển mạch DC & Các trạng thái điện trở
-
-Các phép quét dòng–áp (*I–V*) cho thấy hiệu ứng chuyển mạch điện trở lưỡng cực lặp lại tốt, cửa sổ chuyển mạch phụ thuộc dòng giới hạn (compliance current) và độ biến thiên giữa các chu kỳ thấp.
-
-![Đường trễ I-V DC bán logarit](/images/projects/pda/pda_semilog_iv.png)
-*Đặc trưng đường trễ I–V DC bán logarit thể hiện cửa sổ chuyển mạch lưỡng cực lặp lại và ngưỡng độ dẫn khả biến/không khả biến.*
+![Sơ đồ chiến lược proton hóa](/images/projects/pda/pda_protonation_scheme.png)
+*Minh họa chiến lược proton hóa điện hóa chuyển đổi polydopamine nguyên chất (PDA) thành dạng proton hóa PDA–H⁺.*
 
 ---
 
-## 3. Vận chuyển điện tích theo nhiệt độ & Vật lý dẫn truyền
+## 2. Đặc trưng Điện hóa, XPS & AFM
 
-Để khảo sát cơ chế vận chuyển điện tử và chiều cao rào thế, các phép đo điện học được thực hiện từ nhiệt độ thấp đến nhiệt độ phòng (77 K–300 K).
+- **CV & EIS (`[Fe(CN)₆]³⁻/⁴⁻` trong 0,1 M KCl, pH = 3):** PDA nguyên chất cho cặp oxi hóa–khử gần thuận nghịch với điện trở truyền điện tích bề mặt *R*_ct ≈ 1,14 kΩ, trong khi `PDA–H⁺` ngăn chặn sự thấm của chất dò và làm *R*_ct tăng lên ≈ 65,6 kΩ.
+- **Phân tích phổ XPS mức lõi:** Giải chập phổ N 1s xác nhận các thành phần C=N (~399 eV), amine −NH₂/−NH− (~400 eV) và sự gia tăng rõ rệt của amine proton hóa (401,6 eV); phổ C 1s cho thấy tín hiệu C–N/C–O (286,2 eV) và C=O (287,8 eV) tăng lên.
+- **Hình thái học AFM:** Bề mặt `ITO/PDA–H⁺` đồng đều với độ nhám RMS 2,6 nm (nhỏ hơn so với ITO trần 3,22 nm và `ITO/PDA` 3,35 nm).
 
-![Đường I-V theo nhiệt độ](/images/projects/pda/pda_temp_iv_overlay.png)
-*Đặc trưng I–V DC phụ thuộc nhiệt độ đo trong điều kiện nhiệt độ lạnh sâu và nhiệt độ phòng.*
-
-![Đồ thị hoạt hóa Arrhenius](/images/projects/pda/pda_arrhenius_plot.png)
-*Xác định năng lượng hoạt hóa Arrhenius (ln I theo 1000/T) và khớp mô hình dẫn truyền nhằm khảo sát sự di chuyển proton và dẫn truyền nhảy cóc.*
-
----
-
-## 4. Độ dẻo xung & Mô phỏng khớp thần kinh
-
-Các phép đo xung nhanh tức thời được triển khai để đánh giá độ dẻo khớp thần kinh sinh học, định lượng độ dẻo ngắn hạn (STP), tăng cường xung cặp (PPF) và tăng cường phụ thuộc tần số.
-
-![Đường suy giảm PPF và STP](/images/projects/pda/pda_ppf_stp_decay.png)
-*Độ suy giảm chỉ số tăng cường xung cặp (PPF) theo khoảng thời gian giữa hai xung (Δt), mô phỏng độ dẻo khớp thần kinh ngắn hạn sinh học.*
+![Đặc trưng Điện hóa, XPS và AFM](/images/projects/pda/pda_electrochem_xps_afm.png)
+*(A) Phổ CV và (B) đồ thị Nyquist EIS của màng PDA nguyên chất và proton hóa trong 0,1 M KCl (pH 3). (C) Phổ XPS N 1s độ phân giải cao trên ITO. (D) Ảnh địa hình AFM của `ITO/PDA–H⁺` trên vùng 4 × 4 µm².*
 
 ---
 
-## 5. Giải chập phổ cấu trúc & Hóa học
+## 3. Chuyển mạch khả biến đơn cực & Độ bền chu kỳ
 
-Các phép đo đặc trưng hóa vật liệu toàn diện được thực hiện để liên hệ chuyển đổi trạng thái oxi hóa–khử catechol/quinone và động lực học proton hóa với các trạng thái độ dẫn đo được:
+- **Mẫu đối chứng nguyên chất (`ITO/PDA/eC/Cu`):** Trên 56/60 linh kiện đo, đường *I–V* đối xứng và không chuyển mạch với điện trở ở thế thấp ~29,5 MΩ.
+- **Chuyển tiếp proton hóa (`ITO/PDA–H⁺/eC/Cu`):** 92/~100 linh kiện thử nghiệm thể hiện chuyển mạch ngưỡng khả biến đơn cực lặp lại tốt trong ít nhất 50 chu kỳ, duy trì ổn định qua >600 lần quét liên tiếp (~2 giờ). Chuyển mạch chỉ xuất hiện khi đặt thế dương lên điện cực trên `eC/Cu`, còn phân cực âm chỉ cho đáp ứng Ohmic không chuyển mạch.
+- **Thông số chính:** Điện áp ngưỡng *V*_th ≈ 0,6 V (phân bố chủ yếu trong khoảng 0,5–1,1 V), độ dốc chuyển trạng thái SET ≈ 23,6 dec/V (vùng trạng thái tắt 0,17), tỷ số chỉnh lưu ~10³ tại ±1 V và điện trở trạng thái ON thấp hơn ~200 lần so với PDA nguyên chất tại 1 V (điện trở thế thấp ~28,6 MΩ).
+- **Độ bền xung:** Duy trì phân tách rõ ràng giữa HRS (~31,3 MΩ) và LRS (~30 kΩ, tỷ số ON/OFF ~10³) qua **>10⁶ chu kỳ** (*V*_SET = 2,7 V, *V*_read = 0,25 V).
 
-- **Phổ quang điện tử tia X (XPS):** Giải chập mức lõi N 1s và C 1s xác nhận sự hiện diện của các nhóm amine, imine và các dạng proton hóa.
-- **Phổ Raman:** Theo dõi các dao động đặc trưng của quinone/catechol trước và sau chu kỳ kích thích điện.
-- **AFM & UV–Vis:** Kiểm tra hình thái bề mặt và ước lượng vùng cấm quang học.
+![Đáp ứng chuyển mạch I-V DC](/images/projects/pda/pda_iv_switching.png)
+*(A) Chồng phổ I–V của các linh kiện `ITO/PDA/eC/Cu` nguyên chất (hình nhỏ: cấu trúc 200 × 200 µm²). (B) Đáp ứng chuyển mạch khả biến đơn cực của `ITO/PDA–H⁺/eC/Cu` dưới phân cực dương ở điện cực trên.*
 
-![Phổ XPS mức lõi N 1s](/images/projects/pda/pda_xps_n1s.png)
-*Giải chập phổ XPS mức lõi N 1s độ phân giải cao cho thấy các trạng thái hóa học riêng biệt tương ứng với amine bậc hai (−NH−) và dạng amine proton hóa.*
-
-![So sánh phổ Raman](/images/projects/pda/pda_raman.png)
-*Phổ Raman xác nhận các đỉnh dao động đặc trưng của polydopamine (1350 cm⁻¹ và 1580 cm⁻¹) và sự liên kết chéo polyme.*
-
----
-
-## 6. Thiết bị đo & Tự động hóa
-
-- Lập trình các quy trình điều khiển thiết bị mô-đun trên LabVIEW để tự động hóa phép quét DC đa kênh và chuỗi xung nhanh.
-- Tích hợp bảo vệ dòng giới hạn theo thời gian thực và ghi nhận thông số động cho các phép đo độ bền chu kỳ và khả năng lưu giữ.
+![Đồ thị log-log I-V, CDF và Độ bền xung](/images/projects/pda/pda_logiv_cdf_endurance.png)
+*(A) Phân tích log–log I–V với độ dốc 0,17 (trạng thái tắt) và 23,6 (chuyển mạch SET). (B) Hàm phân bố tích lũy V_SET giữa các linh kiện, mẫu và mẻ chế tạo. (C) Độ bền xung lên tới 10⁶ chu kỳ.*
 
 ---
 
-## Kết quả & Công trình
+## 4. Đáp ứng xung tốc độ cao & Cơ chế bề mặt
+
+- **Động học dưới micro giây:** Dưới xung vuông 9 µs (τ_rise = τ_fall = 250 ns, biên độ 1,25–2,75 V), thời gian hồi phục bật τ_rise giảm từ 340 ns xuống 210 ns khi tăng biên độ xung, trong khi thời gian hồi phục tắt τ_fall gần như không đổi (320–360 ns).
+- **Điện tích dịch chuyển bất đối xứng:** Điện tích tích phân ở sườn lên *Q*_rise tăng từ 3,55 lên 10,67 µC/cm², tạo phần điện tích dư Δ*Q* = *Q*_rise − *Q*_fall từ 0,67 đến 5,29 µC/cm² (tương ứng mật độ proton 4,2 × 10¹² đến 3,3 × 10¹³ cm⁻², độ phủ ~3–5% đơn lớp các vị trí bề mặt ITO).
+- **Công suất & Năng lượng thấp:** Tại 1,25 V, linh kiện tiêu thụ công suất ~200 µW với năng lượng chuyển mạch chỉ **~300 pJ mỗi sự kiện**.
+- **Cơ chế đề xuất:** Quá trình khử proton hỗ trợ bởi điện trường qua lớp Helmholtz dưới nanomet tại bề mặt `ITO/PDA–H⁺` (`PDA–H⁺ + ITO–OH → PDA + ITO–OH₂⁺`) tạo ra lưỡng cực bề mặt nén chặt, làm hạ thấp và thu hẹp rào thế tiêm electron từ ITO vào polyme.
+
+![Đáp ứng xung quá độ theo điện áp](/images/projects/pda/pda_pulse_transient.png)
+*(A) Dòng điện quá độ dưới xung 9 µs (1,25–2,75 V). (B) Thời gian suy giảm sườn lên và sườn xuống theo biên độ xung. (C) Mật độ điện tích Q_rise và Q_fall.*
+
+---
+
+## Kết quả & Bản thảo
 
 - **Khóa luận tốt nghiệp đại học:** *"Fabrication and Characterization of Polydopamine-based Crossbar Devices"* (USTH, 2026).
-- **Tình trạng bài báo:** Bản thảo tác giả đầu tiên đã nộp tới tạp chí *Nano Letters*.
-- **Trích dẫn:** **Nguyen, T. X.**, Le, T., Tran, V. T., Nguyen, Q., *"Electric Field-Driven Interfacial Proton-Coupled Electron Transfer in Protonated Polydopamine Junctions."* Đã nộp tới *Nano Letters*.
+- **Bản thảo:** **Nguyen, T. X.**, Le, H. T., Tran, V. T., Nguyen, Q. V., *"Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions."* (Hướng tới tạp chí *Journal of the American Chemical Society*).

@@ -24,14 +24,14 @@ about_page:
   sections:
     - title: "Tổng quan nghiên cứu"
       paragraphs:
-        - "Tại Phòng thí nghiệm Vật liệu Tiên tiến và Ứng dụng (LAMA, USTH) dưới sự hướng dẫn của TS. Nguyễn Văn Quyền, tôi nghiên cứu cách quá trình proton hóa điện hóa và trạng thái hóa học bề mặt chi phối chuyển mạch bay hơi và chuyển mạch tương tự trong các tiếp giáp thanh chéo polydopamine (PDA) lắng đọng điện hóa."
-        - "Trong thời gian thực tập nghiên cứu tại Phòng thí nghiệm Điện tử Phân tử thuộc Viện Công nghệ Guangdong Technion Israel (GTIIT), tôi khảo sát động lực học synapse theo thời gian và xây dựng quy trình đo độ bền xung tùy biến, chứng minh chuyển mạch truyền electron ghép cặp proton (PCET) ổn định qua 10⁶ chu kỳ."
-        - "Song song với vật lý linh kiện, công việc của tôi chú trọng thiết kế thiết bị thực nghiệm và mô phỏng tính toán: hệ thống cryostat nhiệt độ thấp 80 K dạng mô-đun kèm mô hình truyền nhiệt tức thời bằng Python, mô phỏng quang học và quang nhiệt cho mảng hạt nano plasmonic bằng Lumerical FDTD và sai phân hữu hạn, cùng các quy trình đo tự động bằng LabVIEW và Python cho phép đo xung nhanh và mô phỏng tính dẻo synapse (STP/PPF)."
+        - "Tại Phòng thí nghiệm Vật liệu Tiên tiến và Ứng dụng (LAMA, USTH) dưới sự hướng dẫn của TS. Nguyễn Văn Quyền, tôi nghiên cứu cách quá trình proton hóa điện hóa và trạng thái hóa học bề mặt chi phối chuyển mạch ngưỡng bay hơi đơn cực trong các tiếp giáp bất đối xứng ITO/PDA–H⁺/eC/Cu lắng đọng điện hóa."
+        - "Trong thời gian thực tập nghiên cứu tại Phòng thí nghiệm Điện tử Phân tử thuộc Viện Công nghệ Guangdong Technion Israel (GTIIT), tôi khảo sát độ bền xung và động lực học chuyển mạch tức thời, chứng minh chuyển mạch ngưỡng bay hơi truyền electron ghép cặp proton (PCET) ổn định qua hơn 10⁶ chu kỳ xung."
+        - "Song song với vật lý linh kiện, công việc của tôi chú trọng thiết kế thiết bị thực nghiệm và mô phỏng tính toán: hệ thống cryostat nhiệt độ thấp dạng mô-đun hướng tới dải 77–300 K kèm mô hình truyền nhiệt FDE 3D bằng Python, mô phỏng quang học và quang nhiệt cho mảng hạt nano plasmonic bằng Lumerical FDTD và sai phân hữu hạn, cùng các quy trình đo tự động bằng LabVIEW và Python cho phép đo xung nhanh."
         - "Tôi đang chuẩn bị cho chương trình nghiên cứu sinh tiến sĩ bắt đầu từ mùa thu 2026, hướng tới kết nối vật lý bề mặt cơ bản với phần cứng mô phỏng thần kinh sinh học."
     - title: "Hướng nghiên cứu quan tâm"
       paragraphs:
-        - "Linh kiện mô phỏng thần kinh & Synapse: Memristor hữu cơ, tính dẻo ngắn hạn (STP), tăng cường xung kép (PPF) và điện tử vật lý mô phỏng sinh học."
-        - "Vật lý chuyển mạch bề mặt: Truyền electron ghép cặp proton (PCET), động học oxy hóa khử điện hóa và động lực học hồi phục trạng thái dẫn."
+        - "Linh kiện mô phỏng thần kinh & Chuyển mạch ngưỡng bay hơi: Memristor hữu cơ, bộ chọn ngưỡng đơn cực và điện tử vật lý mô phỏng sinh học."
+        - "Vật lý chuyển mạch bề mặt: Truyền electron ghép cặp proton (PCET), proton hóa điện hóa và động lực học hồi phục trạng thái dẫn."
         - "Thiết bị đo lường nhiệt độ thấp & điện tử: Vận chuyển điện tích biến thiên theo nhiệt độ, thiết kế buồng chân không/cryostat và hệ thống đo xung tự động."
         - "Mô hình hóa & mô phỏng đa vật lý: Phân tích nhiệt sai phân hữu hạn bằng Python, mô phỏng quang học FDTD và vận chuyển điện động lực học."
     - title: "Học vấn & giải thưởng"
@@ -40,13 +40,13 @@ about_page:
         - "Học bổng & Giải thưởng: Học bổng Khuyến khích Học tập USTH (2023–2025), Học bổng Sáng kiến Kiến tạo Tương lai (2025–2026), Giải thưởng Xuất sắc của Hiệu trưởng (2022–2025) và Học bổng Thực tập USTH (2025–2026)."
     - title: "Công bố khoa học"
       paragraphs:
-        - "Nguyen, T. X., Le, T., Tran, V. T., Nguyen, Q. — Electric Field-Driven Interfacial Proton-Coupled Electron Transfer in Protonated Polydopamine Junctions. Đã nộp tới Nano Letters."
+        - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Bản thảo cho Journal of the American Chemical Society (JACS)."
     - title: "Cập nhật gần đây"
       paragraphs:
         - "10/2026: Nộp hồ sơ nghiên cứu sinh tiến sĩ kỳ mùa thu 2026 (bao gồm NTU MSE)."
         - "08/2026: Tốt nghiệp Thủ khoa (Hạng 1, GPA 17.01/20.00), Cử nhân Khoa học Vật liệu Tiên tiến và Công nghệ Nano, USTH."
-        - "06/2026: Hoàn thành kỳ nghiên cứu thỉnh giảng tại Phòng thí nghiệm Điện tử Phân tử, GTIIT; chứng minh độ bền 10⁶ chu kỳ trên thanh chéo PDA PCET."
-        - "05/2026: Hoàn thành thiết kế, lắp ráp và kiểm chứng ở 80 K cho hệ thống cryostat nhiệt độ thấp dạng mô-đun."
+        - "06/2026: Hoàn thành kỳ nghiên cứu thỉnh giảng tại Phòng thí nghiệm Điện tử Phân tử, GTIIT; chứng minh độ bền >10⁶ chu kỳ xung trên tiếp giáp ITO/PDA–H⁺/eC/Cu."
+        - "02/2026: Hoàn thành thiết kế, lắp ráp và kiểm chứng chân không/PID lạnh sâu (160–300 K) cho hệ thống cryostat nhiệt độ thấp dạng mô-đun."
 
 home:
   about_title: "Giới thiệu"

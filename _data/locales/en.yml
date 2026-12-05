@@ -24,14 +24,14 @@ about_page:
   sections:
     - title: "Research overview"
       paragraphs:
-        - "At the Laboratory of Advanced Materials and Application (LAMA, USTH) under the supervision of Dr. Nguyen Van Quyen, I investigate how electrochemical protonation and interfacial chemical states govern volatile and analog switching in electrodeposited polydopamine (PDA) crossbar junctions."
-        - "During a visiting research appointment at the Molecular Electronics Lab at Guangdong Technion Israel Institute of Technology (GTIIT), I examined temporal synaptic dynamics and implemented custom pulse-endurance characterization routines, demonstrating stable interfacial proton-coupled electron transfer (PCET) switching across 10⁶ cycles."
-        - "In parallel with device physics, my work emphasizes custom experimental instrumentation and computational modeling: a modular 80 K low-temperature cryostat system with Python-based transient thermal modeling, Lumerical FDTD and finite-difference optical/photothermal simulations of plasmonic nanosphere arrays, and automated LabVIEW and Python characterization routines for fast-pulse electrical testing and synaptic plasticity emulation (STP/PPF)."
+        - "At the Laboratory of Advanced Materials and Application (LAMA, USTH) under the supervision of Dr. Nguyen Van Quyen, I investigate how electrochemical protonation and interfacial chemical states govern unipolar volatile threshold switching in electrodeposited ITO/PDA–H⁺/eC/Cu asymmetric junctions."
+        - "During a visiting research appointment at the Molecular Electronics Lab at Guangdong Technion Israel Institute of Technology (GTIIT), I examined pulsed endurance and transient switching dynamics, demonstrating stable interfacial proton-coupled electron transfer (PCET) volatile threshold switching across >10⁶ pulsed cycles."
+        - "In parallel with device physics, my work emphasizes custom experimental instrumentation and computational modeling: a modular low-temperature cryostat targeting 77–300 K with Python-based 3D FDE transient thermal modeling, Lumerical FDTD and finite-difference optical/photothermal simulations of plasmonic nanosphere arrays, and automated LabVIEW and Python characterization routines for fast-pulse electrical testing."
         - "I am preparing for doctoral studies starting in Fall 2026, aiming to connect fundamental interfacial physics with functional, bio-realistic neuromorphic hardware."
     - title: "Research interests"
       paragraphs:
-        - "Neuromorphic Devices & Synaptic Emulation: Organic memristors, short-term plasticity (STP), paired-pulse facilitation (PPF), and bio-realistic physical electronics."
-        - "Interfacial Switching Physics: Proton-coupled electron transfer (PCET), electrochemical redox kinetics, and conductive state relaxation dynamics."
+        - "Neuromorphic Devices & Volatile Threshold Switching: Organic memristors, unipolar threshold selectors, and bio-realistic physical electronics."
+        - "Interfacial Switching Physics: Proton-coupled electron transfer (PCET), electrochemical protonation, and conductive state relaxation dynamics."
         - "Cryogenic & Electrical Instrumentation: Variable-temperature transport, custom vacuum/cryostat design, and automated pulse measurement systems."
         - "Multiphysics Modeling & Simulation: Python finite-difference thermal analysis, FDTD optical modeling, and electrodynamic transport."
     - title: "Education & honors"
@@ -40,13 +40,13 @@ about_page:
         - "Honors & Scholarships: USTH Merit Scholarship (2023–2025), Shaping the Future Initiative Scholarship (2025–2026), Rector's Award of Excellence (2022–2025), and USTH Internship Scholarship (2025–2026)."
     - title: "Publication"
       paragraphs:
-        - "Nguyen, T. X., Le, T., Tran, V. T., Nguyen, Q. — Electric Field-Driven Interfacial Proton-Coupled Electron Transfer in Protonated Polydopamine Junctions. Submitted to Nano Letters."
+        - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Manuscript for Journal of the American Chemical Society (JACS)."
     - title: "Recent updates"
       paragraphs:
         - "Oct 2026: Submitted doctoral applications for Fall 2026 admission (including NTU MSE)."
         - "Aug 2026: Graduated as Valedictorian (Rank 1st, GPA 17.01/20.00), B.S. in Advanced Materials Science and Nanotechnology, USTH."
-        - "Jun 2026: Completed visiting research appointment at the Molecular Electronics Lab, GTIIT; demonstrated 10⁶-cycle endurance in PCET PDA crossbars."
-        - "May 2026: Completed design, assembly, and 80 K cryogenic validation of modular low-temperature cryostat."
+        - "Jun 2026: Completed visiting research appointment at the Molecular Electronics Lab, GTIIT; demonstrated >10⁶-cycle pulsed endurance in ITO/PDA–H⁺/eC/Cu junctions."
+        - "Feb 2026: Completed design, assembly, and vacuum/cryogenic PID validation (160–300 K) of the modular low-temperature cryostat."
 
 home:
   about_title: "About"
