@@ -1,10 +1,10 @@
 locale: "en-US"
 title: "Your Name"
 description: "Software Engineer and Researcher"
-url: "https://yourname.github.io"
+url: "https://taixuann.github.io"
 baseurl: ""
-repository: "yourname/yourname.github.io"
-timezone: "Europe/Rome"
+repository: "taixuann/taixuann.github.io"
+timezone: "Asia/Ho_Chi_Minh"
 logo: "/images/profile.svg"
 
 template:
@@ -29,7 +29,7 @@ author:
   email: ""
   avatar: "/images/profile.svg"
   cv: ""
-  github: "https://github.com/yourname"
+  github: "https://github.com/taixuann"
   linkedin: "https://www.linkedin.com/in/yourname"
   scholar: ""
   orcid: ""
@@ -40,9 +40,9 @@ languages:
     - code: en
       label: "EN"
       home_url: "/"
-    - code: it
-      label: "IT"
-      home_url: "/it/"
+    - code: vi
+      label: "VI"
+      home_url: "/vi/"
 
 appearance:
   accent_color: "#2b2b2b"

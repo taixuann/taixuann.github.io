@@ -1,0 +1,112 @@
+navigation:
+  main:
+    - title: "Trang chủ"
+      url: "/vi/"
+    - title: "Giới thiệu"
+      url: "/vi/about/"
+    - title: "Dự án"
+      url: "/vi/work/"
+    - title: "Bài viết"
+      url: "/vi/writing/"
+    - title: "Lưu trữ"
+      url: "/vi/archive/"
+  contact: "Liên hệ"
+  cv: "CV"
+
+about:
+  - "Tôi là [vai trò của bạn], tập trung vào [lĩnh vực chuyên môn chính của bạn]."
+  - "Công việc của tôi trải rộng trên [lĩnh vực một], [lĩnh vực hai] và [lĩnh vực ba]. Tôi đặc biệt quan tâm đến [những chủ đề bạn quan tâm]."
+  - "Tại đây bạn sẽ tìm thấy tuyển tập các dự án và bài viết tôi đã thực hiện."
+
+about_page:
+  title: "Giới thiệu"
+  intro: "Tóm tắt ngắn gọn về những gì bạn làm và điều bạn quan tâm. Nội dung này hiển thị ngay dưới tên của bạn trên trang Giới thiệu."
+  sections:
+    - title: "Quá trình học tập và làm việc"
+      paragraphs:
+        - "Thay thế đoạn này bằng thông tin về học vấn, con đường sự nghiệp hoặc cách bạn bắt đầu. Chỉ cần khoảng hai đến ba câu."
+        - "Đoạn thứ hai này có thể bổ sung thêm chi tiết: bạn đã học gì, từng làm việc ở đâu, hoặc điều gì đã định hình cách bạn tiếp cận lĩnh vực của mình."
+    - title: "Lĩnh vực nghiên cứu và công việc"
+      paragraphs:
+        - "Mô tả các lĩnh vực bạn tập trung hàng ngày: những loại bài toán, công nghệ hoặc câu hỏi nghiên cứu mà bạn dành phần lớn thời gian."
+        - "Thêm một đoạn thứ hai nếu bạn muốn đi sâu hơn vào một mối quan tâm hoặc chuyên môn cụ thể."
+    - title: "Cách tôi tiếp cận dự án"
+      paragraphs:
+        - "Mô tả phong cách làm việc hoặc các giá trị của bạn: bạn tối ưu cho điều gì, cách bạn ra quyết định, hoặc người cộng tác có thể kỳ vọng gì ở bạn."
+
+home:
+  about_title: "Giới thiệu"
+  recent_title: "Dự án và bài viết mới nhất"
+  recent_intro: "Các dự án và bài viết gần đây nhất."
+  archive_link: "Xem kho lưu trữ →"
+  archive_url: "/vi/archive/"
+
+work:
+  title: "Dự án"
+  intro: "Tuyển tập các công trình học thuật và chuyên môn."
+  count_label: "DỰ ÁN"
+  default_role_label: "VAI TRÒ"
+  code_label: "Mã nguồn ↗"
+  demo_label: "Bản demo ↗"
+  paper_label: "Bài báo ↗"
+  project_label: "Dự án"
+  empty: "Chưa có dự án nào được xuất bản."
+
+writing:
+  title: "Bài viết"
+  intro: "Ghi chú về trí tuệ nhân tạo và kỹ thuật phần mềm."
+  count_label: "BÀI VIẾT"
+  default_category: "Ghi chú"
+  read_suffix: "phút"
+
+archive:
+  title: "Kho lưu trữ bài viết"
+  intro: "Toàn bộ nội dung đã xuất bản, được sắp xếp tại một nơi để bạn dễ dàng tra cứu."
+  empty: "Chưa có bài viết nào được xuất bản."
+  article_label: "Bài viết"
+  entries_label: "MỤC"
+  search_label: "Tìm kiếm"
+  search_placeholder: "Tìm theo tiêu đề, loại, chủ đề hoặc công nghệ…"
+  type_label: "Loại nội dung"
+  tag_label: "Thẻ"
+  all_label: "Tất cả"
+  all_tags_label: "Tất cả thẻ"
+  clear_label: "Xóa bộ lọc"
+  no_match: "Không có nội dung nào khớp với bộ lọc đã chọn."
+  open_label: "Mở"
+  active_prefix: "Đang lọc:"
+  active_all: "tất cả nội dung"
+
+search:
+  title: "Tìm kiếm"
+  intro: "Tìm kiếm dự án và bài viết."
+  topics_title: "Duyệt theo chủ đề"
+
+content:
+  case_study_label: "NGHIÊN CỨU TÌNH HUỐNG"
+  writing_label: "Bài viết"
+  read_aria_prefix: "Đọc"
+
+accessibility:
+  profile_photo_suffix: "ảnh đại diện"
+  project_preview_suffix: "xem trước"
+  menu_open: "Mở menu"
+  menu_close: "Đóng menu"
+  main_navigation: "Điều hướng chính"
+  theme_toggle: "Chuyển đổi giữa giao diện sáng và tối"
+  background_toggle: "Đổi họa tiết nền"
+  font_toggle: "Bật hoặc tắt phông chữ viết tay"
+  language_switch_prefix: "Xem bằng"
+
+footer:
+  github: "GitHub"
+  linkedin: "LinkedIn"
+  scholar: "Google Scholar"
+  orcid: "ORCID"
+  copyright_symbol: "©"
+
+errors:
+  not_found_code: "LỖI 404"
+  not_found_title: "Không tìm thấy trang."
+  not_found_text: "Nội dung có thể đã được di chuyển hoặc xóa."
+  home_link: "← Quay về trang chủ"

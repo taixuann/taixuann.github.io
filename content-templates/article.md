@@ -1,7 +1,7 @@
 ---
 type: article
 layout: article
-lang: en # for other languages, prefix the permalink below too (e.g. it -> /it/entries/article-slug/)
+lang: en # for other languages, prefix the permalink below too (e.g. vi -> /vi/entries/article-slug/)
 slug: article-slug
 permalink: /entries/article-slug/
 title: "Article title"

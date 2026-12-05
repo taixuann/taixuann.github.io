@@ -1,7 +1,7 @@
 ---
 type: project
 layout: case-study
-lang: en # for other languages, prefix the permalink below too (e.g. it -> /it/entries/project-slug/)
+lang: en # for other languages, prefix the permalink below too (e.g. vi -> /vi/entries/project-slug/)
 slug: project-slug
 permalink: /entries/project-slug/
 title: "Project title"

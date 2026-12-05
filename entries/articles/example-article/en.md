@@ -30,4 +30,4 @@ Summarize the main takeaway.
 
 ---
 
-Delete this file (and its `it.md` translation) once you've added your own articles, or keep it around as a reference for the front matter fields.
+Delete this file (and its `vi.md` translation) once you've added your own articles, or keep it around as a reference for the front matter fields.
