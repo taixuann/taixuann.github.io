@@ -1,6 +1,6 @@
 {% assign current_lang = page.lang | default: site.languages.default %}
 {% assign t = site.data.locales[current_lang] %}
-<article class="writing-item writing-no-image">
+<article class="writing-item writing-no-image" data-category="{{ include.item.category | default: t.writing.default_category | downcase }}">
   <div class="entry-side">
     <time datetime="{{ include.item.date | date_to_xmlschema }}">{{ include.item.date | date: '%b %Y' }}</time>
   </div>

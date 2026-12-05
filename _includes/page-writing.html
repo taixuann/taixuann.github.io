@@ -7,15 +7,41 @@
     <h1 class="page-title">{{ t.writing.title }}</h1>
     <p class="page-intro">{{ t.writing.intro }}</p>
   </div>
-  <p class="page-count">{{ articles | size }} {{ t.writing.count_label }}</p>
+  <p class="page-count" id="writing-count" data-label="{{ t.writing.count_label }}">{{ articles | size }} {{ t.writing.count_label }}</p>
 </div>
 
 {% if articles.size > 0 %}
+<div class="writing-filters" role="group" aria-label="Filter writing by category">
+  <button type="button" class="topic-pill is-active" data-filter="all">All</button>
+  <button type="button" class="topic-pill" data-filter="blog">Blog</button>
+  <button type="button" class="topic-pill" data-filter="news">News</button>
+</div>
 <div class="writing-list">
   {% for article in articles %}
     {% include writing-entry.html item=article %}
   {% endfor %}
 </div>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.writing-filters .topic-pill');
+    var items = document.querySelectorAll('.writing-list .writing-item');
+    var countEl = document.getElementById('writing-count');
+    var label = countEl ? countEl.getAttribute('data-label') : '';
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        var visible = 0;
+        items.forEach(function (item) {
+          var match = filter === 'all' || item.getAttribute('data-category') === filter;
+          item.style.display = match ? '' : 'none';
+          if (match) visible += 1;
+        });
+        if (countEl) countEl.textContent = visible + ' ' + label;
+      });
+    });
+  })();
+</script>
 {% else %}
 <p>{{ t.archive.empty }}</p>
 {% endif %}

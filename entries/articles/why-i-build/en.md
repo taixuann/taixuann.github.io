@@ -6,7 +6,7 @@ lang: en
 slug: why-i-build
 permalink: /entries/why-i-build/
 date: 2026-10-18
-category: "Research Notes"
+category: "Blog"
 read_time: 3
 excerpt: "How I use AI as a copilot for routine lab and data work while keeping the scientific questions, experimental design, and interpretation strictly human-led."
 ---

@@ -32,19 +32,6 @@ about_page:
         - "Interfacial Charge Transport & Switching: Proton-coupled electron transfer (PCET), electrochemical protonation, and volatile threshold switching in organic junctions."
         - "Cryogenic & Electrical Instrumentation: Modular vacuum/cryostat hardware, PID temperature control, and automated pulse characterization."
         - "Multiphysics Modeling & Research Tooling: Finite-difference thermal analysis, FDTD optical modeling, and reproducible scientific workflows."
-    - title: "Education & honors"
-      paragraphs:
-        - "B.S. in Advanced Materials Science and Nanotechnology (AMSN), University of Science and Technology of Hanoi (USTH), Oct 2022 – Aug 2026 (Valedictorian). Thesis: Fabrication and Characterization of Polydopamine-based Crossbar Devices."
-        - "Honors & Scholarships: USTH Merit Scholarship (2023–2025), Shaping the Future Initiative Scholarship (2025–2026), Rector's Award of Excellence (2022–2025), and USTH Internship Scholarship (2025–2026)."
-    - title: "Publication"
-      paragraphs:
-        - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Submitted to Nano Letters."
-    - title: "Recent updates"
-      paragraphs:
-        - "Oct 2026: Submitted doctoral applications for Fall 2026 admission."
-        - "Aug 2026: Graduated as Valedictorian, B.S. in Advanced Materials Science and Nanotechnology, USTH."
-        - "Jun 2026: Completed visiting research appointment at the Molecular Electronics Lab, GTIIT."
-        - "Feb 2026: Completed design, assembly, and cryogenic PID validation of the modular low-temperature cryostat."
 
 home:
   about_title: "About"

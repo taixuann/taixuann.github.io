@@ -328,6 +328,19 @@ hr {
   color: var(--accent);
 }
 
+.writing-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.topic-pill.is-active {
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+  border-color: var(--invert-bg);
+}
+
 /* Publications list */
 .pub-list {
   background: var(--bg);
