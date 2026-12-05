@@ -26,16 +26,16 @@ about_page:
   sections:
     - title: "How I got here"
       paragraphs:
-        - "I grew up in Lam Dong, Vietnam, and studied French for 12 years, knowing almost nothing about STEM until entering the University of Science and Technology of Hanoi (USTH). Once I started, I found a real thrill in sitting with a hard physics problem until it finally clicked. After four years at USTH, I knew I wanted to pursue research as a long-term path."
+        - "I grew up in Lam Dong, Vietnam, and studied French for 12 years, knowing almost nothing about STEM until entering the University of Science and Technology of Hanoi (USTH). Once I started, I found a real thrill in sitting with a hard physics problem until it finally clicked. After four years at USTH, I knew I wanted to pursue research as a long-term path (see my [CV](/files/Nguyen-Xuan-Tai_academic-cv.pdf))."
     - title: "What I have worked on"
       paragraphs:
-        - "Along the way, I have had the chance to work across modeling, hardware, and devices: simulating plasmonic nanoparticle arrays, building a modular low-temperature cryostat, and studying volatile switching in protonated polydopamine junctions at LAMA (USTH) and during a research visit at GTIIT. You can see the timeline under [Experience](/#experience) and my manuscript under [Publications](/publications/)."
+        - "Along the way, I have had the chance to work across modeling, hardware, and devices: simulating [plasmonic nanoparticle arrays](/entries/plasmonic-structures/), building a [modular low-temperature cryostat](/entries/low-temperature-cryostat-system/), and studying [volatile switching in protonated polydopamine junctions](/publications/) at LAMA (USTH) and during a research visit at GTIIT. You can see the full timeline under [Experience](/#experience) and my manuscript under [Publications](/publications/)."
     - title: "Research interests"
       paragraphs:
         - "Those projects led me to a simple question that still drives my work: how interfacial processes and material composition govern charge transport, how conductive states form and relax, and how to turn that understanding into reliable devices."
     - title: "Tools and writing"
       paragraphs:
-        - "Outside experiments, I build small tools for my own workflow so routine data and formatting tasks stay out of the way of thinking. You can explore those under [Tools](/work/) or read short notes and updates under [Writing](/writing/)."
+        - "Outside experiments, I build small tools such as [RawView](/entries/raw-viewer/) and [rstack](/entries/rstack/) for my own workflow so routine data and formatting tasks stay out of the way of thinking. You can explore them under [Tools](/work/), read the note on [Why I Build Small Research Tools](/entries/why-i-build/) under [Writing](/writing/), or reach out via [Contact](/contact/)."
 
 home:
   about_title: "About"
