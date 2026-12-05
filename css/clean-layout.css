@@ -347,9 +347,17 @@ hr {
 }
 
 .about-page .article-content {
-  max-width: var(--prose-width, 720px);
+  max-width: var(--prose-width, 100%);
   font-size: var(--text-base, 16px);
   line-height: var(--leading-base, 1.65);
+}
+
+.about-text p,
+.article-content p,
+.cv-bullets li,
+.tool-desc {
+  text-align: var(--prose-align, justify);
+  hyphens: auto;
 }
 
 .about-section h2 {

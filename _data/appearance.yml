@@ -3,7 +3,7 @@
 
 layout:
   max_width: "900px"
-  prose_max_width: "720px"
+  prose_max_width: "100%"
   padding_x: "30px"
 
 fonts:
@@ -14,6 +14,7 @@ fonts:
 typography:
   base_size: "16px"
   base_line_height: "1.65"
+  prose_align: "justify"
   h1_size: "32px"
   h1_weight: "700"
   h1_tracking: "-0.025em"
