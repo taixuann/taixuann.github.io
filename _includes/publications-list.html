@@ -43,7 +43,7 @@
           {% endif %}
           {% if pub.pdf != '' or pub.preprint != '' or pub.doi != '' or pub.code != '' %}
             <div class="pub-links">
-              {%- if pub.pdf and pub.pdf != '' -%}<a class="pub-link pub-link-pdf" href="{{ pub.pdf | relative_url }}" target="_blank" rel="noopener"><svg class="pub-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>{{ t.publications.pdf }}</a>{%- endif -%}
+              {%- if pub.pdf and pub.pdf != '' -%}<a class="pub-link pub-link-pdf" href="{{ pub.pdf | relative_url }}" target="_blank" rel="noopener">{% include icon.html name='pdf' %}{{ t.publications.pdf }}</a>{%- endif -%}
               {%- if pub.preprint and pub.preprint != '' -%}<a class="pub-link" href="{{ pub.preprint }}" target="_blank" rel="noopener">{{ t.publications.preprint }}</a>{%- endif -%}
               {%- if pub.doi and pub.doi != '' -%}<a class="pub-link" href="{{ pub.doi }}" target="_blank" rel="noopener">{{ t.publications.doi }}</a>{%- endif -%}
               {%- if pub.code and pub.code != '' -%}<a class="pub-link" href="{{ pub.code }}" target="_blank" rel="noopener">{{ t.publications.code }}</a>{%- endif -%}

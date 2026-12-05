@@ -5,6 +5,8 @@ layout:
   max_width: "900px"
   prose_max_width: "100%"
   padding_x: "30px"
+  radius_sm: "6px"
+  radius_pill: "999px"
 
 fonts:
   google_font: "Inter:wght@400;500;600;700"
@@ -15,6 +17,7 @@ typography:
   base_size: "16px"
   base_line_height: "1.65"
   prose_align: "justify"
+  intro_size: "17px"
   h1_size: "32px"
   h1_weight: "700"
   h1_tracking: "-0.025em"
@@ -26,7 +29,7 @@ typography:
   h4_size: "16px"
   h4_weight: "600"
   small_size: "14px"
-  meta_size: "13px"
+  meta_size: "12px"
 
 links:
   underline_offset: "3px"

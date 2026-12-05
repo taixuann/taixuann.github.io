@@ -2,10 +2,17 @@
 {% assign t = site.data.locales[current_lang] %}
 <footer class="site-footer">
   <div class="wrapper">
-    {% if site.author.name and site.author.name != '' %}<h2 class="footer-heading">{{ site.author.name }}</h2>{% endif %}
     <div class="footer-columns">
-      <ul>{% if site.author.email and site.author.email != '' %}<li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>{% endif %}<li>{{ t.footer.copyright_symbol }} {{ 'now' | date: '%Y' }}</li></ul>
-      <ul class="footer-links">{% if site.author.github and site.author.github != '' %}<li><a href="{{ site.author.github }}">{{ t.footer.github }}</a></li>{% endif %}{% if site.author.linkedin and site.author.linkedin != '' %}<li><a href="{{ site.author.linkedin }}">{{ t.footer.linkedin }}</a></li>{% endif %}{% if site.author.scholar and site.author.scholar != '' %}<li><a href="{{ site.author.scholar }}">{{ t.footer.scholar }}</a></li>{% endif %}{% if site.author.orcid and site.author.orcid != '' %}<li><a href="{{ site.author.orcid }}">{{ t.footer.orcid }}</a></li>{% endif %}{% if site.author.cv and site.author.cv != '' %}<li><a class="footer-cv" href="{{ site.author.cv | relative_url }}">{{ t.navigation.cv }}</a></li>{% endif %}</ul>
+      <div class="footer-meta">
+        {% if site.author.name and site.author.name != '' %}<p class="footer-heading">{{ site.author.name }}</p>{% endif %}
+        <p class="footer-copy">{{ t.footer.copyright_symbol }} {{ 'now' | date: '%Y' }}</p>
+      </div>
+      <div class="footer-links">
+        {% if site.author.email and site.author.email != '' %}<a class="profile-link" href="mailto:{{ site.author.email }}">{% include icon.html name='mail' %}{{ site.author.email }}</a>{% endif %}
+        {% if site.author.cv and site.author.cv != '' %}<a class="profile-link" href="{{ site.author.cv | relative_url }}">{% include icon.html name='cv' %}{{ t.navigation.cv }}</a>{% endif %}
+        {% if site.author.github and site.author.github != '' %}<a class="profile-link" href="{{ site.author.github }}" target="_blank" rel="noopener">{% include icon.html name='github' %}{{ t.footer.github }}</a>{% endif %}
+        {% if site.author.linkedin and site.author.linkedin != '' %}<a class="profile-link" href="{{ site.author.linkedin }}" target="_blank" rel="noopener">{% include icon.html name='linkedin' %}{{ t.footer.linkedin }}</a>{% endif %}
+      </div>
     </div>
   </div>
 </footer>

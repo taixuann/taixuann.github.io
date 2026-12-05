@@ -321,8 +321,8 @@ hr {
   gap: 6px;
   padding: 4px 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 13px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: var(--text-meta, 13px);
   font-weight: 500;
   color: var(--fg-soft);
   background: var(--bg);
@@ -390,8 +390,13 @@ hr {
 
 .about-text p,
 .article-content p,
+.article-content li,
 .cv-bullets li,
-.tool-desc {
+.tool-desc,
+.writing-item div > p:last-child,
+.page-intro,
+.case-study-body p,
+.case-study-body li {
   text-align: var(--prose-align, justify);
   hyphens: auto;
 }
