@@ -40,7 +40,7 @@ about_page:
         - "Học bổng & Giải thưởng: Học bổng Khuyến khích Học tập USTH (2023–2025), Học bổng Sáng kiến Kiến tạo Tương lai (2025–2026), Giải thưởng Xuất sắc của Hiệu trưởng (2022–2025) và Học bổng Thực tập USTH (2025–2026)."
     - title: "Công bố khoa học"
       paragraphs:
-        - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Bản thảo cho Journal of the American Chemical Society (JACS)."
+        - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Đã nộp cho Nano Letters."
     - title: "Cập nhật gần đây"
       paragraphs:
         - "10/2026: Nộp hồ sơ nghiên cứu sinh tiến sĩ kỳ mùa thu 2026 (bao gồm NTU MSE)."
@@ -50,10 +50,17 @@ about_page:
 
 home:
   about_title: "Giới thiệu"
+  publications_title: "Công bố khoa học"
   recent_title: "Dự án và bài viết mới nhất"
   recent_intro: "Các dự án và bài viết gần đây nhất."
   archive_link: "Xem kho lưu trữ →"
   archive_url: "/vi/archive/"
+
+publications:
+  summary: "Tóm tắt"
+  pdf: "PDF"
+  doi: "DOI"
+  code: "Mã nguồn"
 
 work:
   title: "Dự án"

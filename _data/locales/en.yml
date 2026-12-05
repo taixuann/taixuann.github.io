@@ -40,7 +40,7 @@ about_page:
         - "Honors & Scholarships: USTH Merit Scholarship (2023–2025), Shaping the Future Initiative Scholarship (2025–2026), Rector's Award of Excellence (2022–2025), and USTH Internship Scholarship (2025–2026)."
     - title: "Publication"
       paragraphs:
-        - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Manuscript for Journal of the American Chemical Society (JACS)."
+        - "Tai Xuan Nguyen, Huong Thi Le, Vu Thien Tran, Quyen Van Nguyen — Electric Field-Driven Volatile Switching in Protonated Polydopamine Asymmetric Junctions. Submitted to Nano Letters."
     - title: "Recent updates"
       paragraphs:
         - "Oct 2026: Submitted doctoral applications for Fall 2026 admission (including NTU MSE)."
@@ -50,10 +50,17 @@ about_page:
 
 home:
   about_title: "About"
+  publications_title: "Publications"
   recent_title: "Latest work and writings"
   recent_intro: "The most recent projects and articles."
   archive_link: "View the archive →"
   archive_url: "/archive/"
+
+publications:
+  summary: "Summary"
+  pdf: "PDF"
+  doi: "DOI"
+  code: "Code"
 
 work:
   title: "Projects"

@@ -1,0 +1,47 @@
+{% assign current_lang = page.lang | default: site.languages.default %}
+{% assign t = site.data.locales[current_lang] %}
+{% if site.data.publications and site.data.publications.size > 0 %}
+<h2 class="section-title">{{ t.home.publications_title }}</h2>
+<div class="pub-list">
+  {% for pub in site.data.publications %}
+    {% if current_lang == 'vi' %}
+      {% assign pub_venue = pub.venue_vi | default: pub.venue_en %}
+      {% assign pub_summary = pub.summary_vi | default: pub.summary_en %}
+      {% assign pub_details = pub.details_vi | default: pub.details_en %}
+    {% else %}
+      {% assign pub_venue = pub.venue_en %}
+      {% assign pub_summary = pub.summary_en %}
+      {% assign pub_details = pub.details_en %}
+    {% endif %}
+    <article class="pub-item{% unless pub.figure and pub.figure != '' %} pub-no-figure{% endunless %}">
+      {% if pub.figure and pub.figure != '' %}
+        <div class="pub-figure">
+          {% if pub_details and pub_details != '' %}
+            <a href="{{ pub_details | relative_url }}"><img src="{{ pub.figure | relative_url }}" alt="{{ pub.figure_alt | default: pub.title }}" loading="lazy"></a>
+          {% else %}
+            <img src="{{ pub.figure | relative_url }}" alt="{{ pub.figure_alt | default: pub.title }}" loading="lazy">
+          {% endif %}
+        </div>
+      {% endif %}
+      <div class="pub-meta">
+        <h3 class="pub-title">
+          {% if pub_details and pub_details != '' %}
+            <a href="{{ pub_details | relative_url }}">{{ pub.title }}</a>
+          {% else %}
+            {{ pub.title }}
+          {% endif %}
+        </h3>
+        {% if pub.authors and pub.authors != '' %}<p class="pub-authors">{{ pub.authors }}</p>{% endif %}
+        {% if pub_venue and pub_venue != '' %}<p class="pub-venue">{{ pub_venue }}{% if pub.year and pub.year != '' %} ({{ pub.year }}){% endif %}</p>{% endif %}
+        {% if pub_summary and pub_summary != '' %}<p class="pub-summary">{{ pub_summary }}</p>{% endif %}
+        <div class="pub-links">
+          {% if pub_details and pub_details != '' %}<a class="pub-link" href="{{ pub_details | relative_url }}">{{ t.publications.summary }}</a>{% endif %}
+          {% if pub.pdf and pub.pdf != '' %}<a class="pub-link" href="{{ pub.pdf | relative_url }}" target="_blank" rel="noopener">{{ t.publications.pdf }}</a>{% endif %}
+          {% if pub.doi and pub.doi != '' %}<a class="pub-link" href="{{ pub.doi }}" target="_blank" rel="noopener">{{ t.publications.doi }}</a>{% endif %}
+          {% if pub.code and pub.code != '' %}<a class="pub-link" href="{{ pub.code }}" target="_blank" rel="noopener">{{ t.publications.code }}</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% endif %}
