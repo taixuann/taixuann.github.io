@@ -4,7 +4,7 @@ navigation:
       url: "/"
     - title: "About"
       url: "/about/"
-    - title: "Projects"
+    - title: "Tools"
       url: "/work/"
     - title: "Writing"
       url: "/writing/"
@@ -51,16 +51,26 @@ about_page:
 home:
   about_title: "About"
   publications_title: "Publications"
+  tools_title: "Tools"
+  tools_all_link: "All projects & tools →"
+  tools_url: "/work/"
+  writing_title: "Writing"
+  writing_all_link: "All writing →"
+  writing_url: "/writing/"
   recent_title: "Latest work and writings"
   recent_intro: "The most recent projects and articles."
   archive_link: "View the archive →"
   archive_url: "/archive/"
 
 publications:
-  summary: "Summary"
   pdf: "PDF"
+  preprint: "Preprint"
   doi: "DOI"
   code: "Code"
+
+tools:
+  github_label: "GitHub ↗"
+  details_label: "Details →"
 
 work:
   title: "Projects"

@@ -244,23 +244,24 @@ hr {
   margin-bottom: 4px;
 }
 
-.pub-venue {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 8px;
+.pub-author-self {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-.pub-summary {
+.pub-venue {
   font-size: 14px;
-  line-height: 1.55;
   color: var(--muted);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .pub-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  margin-top: 4px;
 }
 
 .pub-links:empty {
@@ -268,28 +269,85 @@ hr {
 }
 
 .pub-link {
-  display: inline-block;
-  font: 12px var(--mono);
-  letter-spacing: .02em;
-  padding: 3px 10px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--fg-soft);
-  background: var(--bg);
-  text-decoration: none !important;
-  transition: border-color .15s ease, color .15s ease;
+  color: var(--accent);
+  text-decoration: none;
 }
 
-.pub-link:hover,
-.pub-link:focus-visible {
-  border-color: var(--accent);
+.pub-link:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+.pub-link + .pub-link::before {
+  content: "·";
+  color: var(--muted);
+  margin: 0 8px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Text-only Tools list */
+.tools-list {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.tool-item {
+  padding: 18px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.tool-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.tool-name a {
+  color: var(--fg);
+}
+
+.tool-name a:hover {
   color: var(--accent);
+}
+
+.tool-links {
+  display: flex;
+  gap: 14px;
+  font: 13px var(--mono);
+  flex-shrink: 0;
+}
+
+.tool-desc {
+  font-size: 15px;
+  color: var(--fg-soft);
+  margin-bottom: 5px;
+}
+
+.tool-tags {
+  font: 12px var(--mono);
+  color: var(--muted);
+  margin-bottom: 0;
 }
 
 @media screen and (max-width: 700px) {
   .pub-item {
     grid-template-columns: 170px minmax(0, 1fr);
     gap: 16px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tool-item {
     padding-left: 0;
     padding-right: 0;
   }

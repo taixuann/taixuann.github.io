@@ -1,0 +1,38 @@
+{% assign current_lang = page.lang | default: site.languages.default %}
+{% assign t = site.data.locales[current_lang] %}
+{% if site.data.tools and site.data.tools.size > 0 %}
+<h2 class="section-title" id="tools">{{ t.home.tools_title }}</h2>
+<div class="tools-list">
+  {% for tool in site.data.tools %}
+    {% if current_lang == 'vi' %}
+      {% assign tool_desc = tool.description_vi | default: tool.description_en %}
+      {% assign tool_details = tool.details_vi | default: tool.details_en %}
+    {% else %}
+      {% assign tool_desc = tool.description_en %}
+      {% assign tool_details = tool.details_en %}
+    {% endif %}
+    {% assign tool_primary = tool_details %}
+    {% unless tool_primary and tool_primary != '' %}{% assign tool_primary = tool.repo %}{% endunless %}
+    <article class="tool-item">
+      <div class="tool-header">
+        <h3 class="tool-name">
+          {% if tool_details and tool_details != '' %}
+            <a href="{{ tool_details | relative_url }}">{{ tool.name }}</a>
+          {% elsif tool.repo and tool.repo != '' %}
+            <a href="{{ tool.repo }}" target="_blank" rel="noopener">{{ tool.name }}</a>
+          {% else %}
+            {{ tool.name }}
+          {% endif %}
+        </h3>
+        <div class="tool-links">
+          {% if tool.repo and tool.repo != '' %}<a href="{{ tool.repo }}" target="_blank" rel="noopener">{{ t.tools.github_label }}</a>{% endif %}
+          {% if tool_details and tool_details != '' %}<a href="{{ tool_details | relative_url }}">{{ t.tools.details_label }}</a>{% endif %}
+        </div>
+      </div>
+      {% if tool_desc and tool_desc != '' %}<p class="tool-desc">{{ tool_desc }}</p>{% endif %}
+      {% if tool.tags and tool.tags.size > 0 %}<p class="tool-tags">{{ tool.tags | join: ' · ' }}</p>{% endif %}
+    </article>
+  {% endfor %}
+</div>
+<p class="more-link"><a href="{{ t.home.tools_url | relative_url }}">{{ t.home.tools_all_link }}</a></p>
+{% endif %}

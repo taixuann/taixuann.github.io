@@ -1,0 +1,21 @@
+- name: "RawView"
+  repo: "https://github.com/taixuann/raw-viewer"
+  details_en: "/entries/raw-viewer/"
+  details_vi: "/vi/entries/raw-viewer/"
+  description_en: "Local-first scientific raw data viewer and plotting workbench for electrical transport, spectroscopy, and electrochemistry files."
+  description_vi: "Trình xem và vẽ đồ thị dữ liệu thô khoa học chạy cục bộ cho phép đo vận chuyển điện tử, quang phổ và điện hóa."
+  tags: [Python, Scientific Data, Instrument Profiles]
+- name: "rstack"
+  repo: "https://github.com/taixuann/rstack"
+  details_en: "/entries/rstack/"
+  details_vi: "/vi/entries/rstack/"
+  description_en: "Reproducible research workflow plugin with phase gates, immutable raw-data discipline, and provenance-tracked analysis."
+  description_vi: "Plugin quy trình nghiên cứu tái lập với cổng kiểm soát theo giai đoạn, bảo toàn dữ liệu thô và phân tích truy vết nguồn gốc."
+  tags: [Research Workflow, Reproducibility, Plugin]
+- name: "typst-usth-template"
+  repo: "https://github.com/taixuann/typst-usth-template"
+  details_en: ""
+  details_vi: ""
+  description_en: "Clean Typst thesis and academic report template tailored for the University of Science and Technology of Hanoi (USTH)."
+  description_vi: "Mẫu khóa luận và báo cáo học thuật bằng Typst dành cho Trường Đại học Khoa học và Công nghệ Hà Nội (USTH)."
+  tags: [Typst, Academic Template, USTH]

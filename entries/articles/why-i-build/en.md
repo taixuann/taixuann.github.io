@@ -33,6 +33,6 @@ This mirrors a broader shift in experimental science: in a *Nature Chemical Engi
 
 Alongside these tools, my experimental and computational research focuses on charge transport at interfaces—how conductive states form, relax, and can be controlled:
 
-- **[Protonated Polydopamine Asymmetric Junctions](/entries/pcet-polydopamine-crossbars/):** investigating electric field-driven interfacial proton displacement and volatile switching in `ITO/PDA–H⁺/eC/Cu` junctions.
+- **[Protonated Polydopamine Asymmetric Junctions](/#publications):** investigating electric field-driven interfacial proton displacement and volatile switching in `ITO/PDA–H⁺/eC/Cu` junctions.
 - **[Low-Temperature Cryostat System](/entries/low-temperature-cryostat-system/):** modular 77 K–350 K cryostat development for cryogenic electrical transport characterization.
 - **[Simulation of Plasmonic Nanostructures](/entries/plasmonic-structures/):** numerical FDTD and photothermal modeling of plasmonic nanostructures.

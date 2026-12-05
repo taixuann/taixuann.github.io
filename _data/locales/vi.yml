@@ -4,7 +4,7 @@ navigation:
       url: "/vi/"
     - title: "Giới thiệu"
       url: "/vi/about/"
-    - title: "Dự án"
+    - title: "Công cụ"
       url: "/vi/work/"
     - title: "Bài viết"
       url: "/vi/writing/"
@@ -51,16 +51,26 @@ about_page:
 home:
   about_title: "Giới thiệu"
   publications_title: "Công bố khoa học"
+  tools_title: "Công cụ"
+  tools_all_link: "Xem tất cả dự án & công cụ →"
+  tools_url: "/vi/work/"
+  writing_title: "Bài viết"
+  writing_all_link: "Xem tất cả bài viết →"
+  writing_url: "/vi/writing/"
   recent_title: "Dự án và bài viết mới nhất"
   recent_intro: "Các dự án và bài viết gần đây nhất."
   archive_link: "Xem kho lưu trữ →"
   archive_url: "/vi/archive/"
 
 publications:
-  summary: "Tóm tắt"
   pdf: "PDF"
+  preprint: "Bản thảo"
   doi: "DOI"
   code: "Mã nguồn"
+
+tools:
+  github_label: "GitHub ↗"
+  details_label: "Chi tiết →"
 
 work:
   title: "Dự án"

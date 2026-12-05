@@ -33,6 +33,6 @@ Hướng tiếp cận này cũng phản ánh xu thế chung trong khoa học th�
 
 Song song với việc xây dựng công cụ, nghiên cứu thực nghiệm và tính toán của tôi tập trung vào vận chuyển điện tích tại bề mặt tiếp xúc—cách các trạng thái dẫn điện hình thành, hồi phục và được điều khiển:
 
-- **[Chuyển tiếp bất đối xứng Polydopamine proton hóa](/vi/entries/pcet-polydopamine-crossbars/):** nghiên cứu cơ chế dịch chuyển proton tại bề mặt tiếp xúc và chuyển mạch khả biến dưới tác dụng điện trường trong linh kiện `ITO/PDA–H⁺/eC/Cu`.
+- **[Chuyển tiếp bất đối xứng Polydopamine proton hóa](/vi/#publications):** nghiên cứu cơ chế dịch chuyển proton tại bề mặt tiếp xúc và chuyển mạch khả biến dưới tác dụng điện trường trong linh kiện `ITO/PDA–H⁺/eC/Cu`.
 - **[Hệ thống Cryostat nhiệt độ thấp](/vi/entries/low-temperature-cryostat-system/):** phát triển hệ thống cryostat mô-đun 77 K–350 K phục vụ đặc trưng hóa vận chuyển điện tích ở nhiệt độ lạnh sâu.
 - **[Mô phỏng cấu trúc nano Plasmonic](/vi/entries/plasmonic-structures/):** mô hình hóa số FDTD và quang nhiệt cho các cấu trúc nano plasmonic.
