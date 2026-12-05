@@ -1,0 +1,10 @@
+{% assign current_lang = page.lang | default: site.languages.default %}
+{% assign t = site.data.locales[current_lang] %}
+<div class="page-heading">
+  <div>
+    <h1 class="page-title">{{ t.publications_page.title }}</h1>
+    <p class="page-intro">{{ t.publications_page.intro }}</p>
+  </div>
+  {% if site.data.publications %}<span class="page-count">{{ site.data.publications.size }} {{ t.publications_page.count_label }}</span>{% endif %}
+</div>
+{% include publications-list.html hide_heading=true %}

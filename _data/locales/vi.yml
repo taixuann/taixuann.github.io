@@ -4,6 +4,8 @@ navigation:
       url: "/vi/"
     - title: "Giới thiệu"
       url: "/vi/about/"
+    - title: "Công bố"
+      url: "/vi/publications/"
     - title: "Công cụ"
       url: "/vi/work/"
     - title: "Bài viết"
@@ -16,7 +18,7 @@ navigation:
 about:
   - "Tôi là nhà nghiên cứu về Khoa học Vật liệu Tiên tiến và Công nghệ Nano, tốt nghiệp thủ khoa tại Trường Đại học Khoa học và Công nghệ Hà Nội (USTH) (Hạng 1, GPA 17.01/20.00)."
   - "Nghiên cứu của tôi tập trung vào điện tử vật lý, động lực học điện tích tại bề mặt tiếp xúc và linh kiện memristor sinh học phân tử cho tính toán mô phỏng thần kinh, cùng với phát triển thiết bị đo lường nhiệt độ thấp và phần mềm nghiên cứu mã nguồn mở."
-  - "Tại đây bạn sẽ tìm thấy tuyển tập các dự án nghiên cứu, hệ thống thiết bị, công cụ phần mềm và bài viết tôi đã thực hiện."
+  - "Dưới đây là các công bố khoa học, công cụ nghiên cứu mã nguồn mở và bài viết gần đây của tôi."
 
 about_page:
   title: "Giới thiệu"
@@ -68,13 +70,18 @@ publications:
   doi: "DOI"
   code: "Mã nguồn"
 
+publications_page:
+  title: "Công bố khoa học"
+  intro: "Các bản thảo và công trình nghiên cứu đã công bố."
+  count_label: "CÔNG BỐ"
+
 tools:
   github_label: "GitHub ↗"
   details_label: "Chi tiết →"
 
 work:
-  title: "Dự án"
-  intro: "Tuyển tập các công trình học thuật và chuyên môn."
+  title: "Công cụ & Dự án"
+  intro: "Tuyển tập thiết bị nghiên cứu và công cụ mã nguồn mở."
   count_label: "DỰ ÁN"
   default_role_label: "VAI TRÒ"
   code_label: "Mã nguồn ↗"

@@ -4,6 +4,8 @@ navigation:
       url: "/"
     - title: "About"
       url: "/about/"
+    - title: "Publications"
+      url: "/publications/"
     - title: "Tools"
       url: "/work/"
     - title: "Writing"
@@ -16,7 +18,7 @@ navigation:
 about:
   - "I am a researcher in Advanced Materials Science and Nanotechnology and a graduate of the University of Science and Technology of Hanoi (USTH), where I graduated as class valedictorian (Rank 1st, GPA 17.01/20.00)."
   - "My research focuses on physical electronics, interfacial charge dynamics, and biomolecular memristive devices for neuromorphic computing, alongside custom cryogenic instrumentation and open-source research tools."
-  - "Here you'll find a selection of the research projects, instrumentation work, software tools, and articles I have worked on."
+  - "Below are my recent publications, open-source research tools, and writing."
 
 about_page:
   title: "About me"
@@ -68,13 +70,18 @@ publications:
   doi: "DOI"
   code: "Code"
 
+publications_page:
+  title: "Publications"
+  intro: "Manuscripts and peer-reviewed publications."
+  count_label: "PUBLICATIONS"
+
 tools:
   github_label: "GitHub ↗"
   details_label: "Details →"
 
 work:
-  title: "Projects"
-  intro: "Selected academic and professional work."
+  title: "Tools & Projects"
+  intro: "Selected research instrumentation and open-source tools."
   count_label: "PROJECTS"
   default_role_label: "ROLE"
   code_label: "Code ↗"

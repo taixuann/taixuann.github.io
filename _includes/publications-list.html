@@ -1,7 +1,7 @@
 {% assign current_lang = page.lang | default: site.languages.default %}
 {% assign t = site.data.locales[current_lang] %}
 {% if site.data.publications and site.data.publications.size > 0 %}
-<h2 class="section-title" id="publications">{{ t.home.publications_title }}</h2>
+{% unless include.hide_heading %}<h2 class="section-title" id="publications">{{ t.home.publications_title }}</h2>{% endunless %}
 <div class="pub-list">
   {% for pub in site.data.publications %}
     {% if current_lang == 'vi' %}
