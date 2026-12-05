@@ -2,7 +2,7 @@
 {% assign t = site.data.locales[current_lang] %}
 {% if site.data.experience and site.data.experience.size > 0 %}
 <h2 class="section-title" id="experience">{{ t.home.experience_title }}</h2>
-<div class="cv-list">
+<div class="cv-list cv-timeline">
   {% for item in site.data.experience %}
     <article class="cv-item">
       <div class="cv-header">

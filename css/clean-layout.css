@@ -5,7 +5,6 @@ hr {
 .site-header,
 .site-footer,
 .comments,
-.section-title,
 .about-section h2,
 .item-list,
 .blog-list,
@@ -21,7 +20,12 @@ hr {
   border-bottom: 0 !important;
 }
 
-.section-title,
+.section-title {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin: 44px 0 18px;
+}
+
 .about-section h2 {
   padding-bottom: 0;
 }
@@ -191,8 +195,36 @@ hr {
   margin: 10px 0 6px;
 }
 
+.cv-timeline {
+  position: relative;
+  padding-left: 24px;
+  margin: 14px 0 8px;
+  border-left: 1.5px solid var(--border);
+}
+
 .cv-item {
   padding: 10px 0 18px;
+}
+
+.cv-timeline .cv-item {
+  position: relative;
+  padding: 0 0 22px;
+}
+
+.cv-timeline .cv-item:last-child {
+  padding-bottom: 4px;
+}
+
+.cv-timeline .cv-item::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--fg-soft);
 }
 
 .cv-header {

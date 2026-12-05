@@ -1,7 +1,8 @@
 {% assign current_lang = page.lang | default: site.languages.default %}
 {% assign t = site.data.locales[current_lang] %}
 {% assign articles_only = site.pages | where: 'type', 'article' | where: 'lang', current_lang %}
-<div class="profile profile-text-only">
+<div class="profile">
+  {% if site.author.avatar and site.author.avatar != '' %}<img class="profile-photo" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }} {{ t.accessibility.profile_photo_suffix }}">{% endif %}
   <div>
     {% if site.author.name and site.author.name != '' %}<h1>{{ site.author.name }}</h1>{% endif %}
     {% if site.author.role and site.author.role != '' %}<p class="profile-role">{{ site.author.role }}</p>{% endif %}
@@ -18,9 +19,9 @@
 
 <div class="about-text">{% for paragraph in t.about %}<p>{{ paragraph }}</p>{% endfor %}</div>
 
-{% include experience-list.html %}
-
 {% include education-list.html %}
+
+{% include experience-list.html %}
 
 {% include publications-list.html %}
 
