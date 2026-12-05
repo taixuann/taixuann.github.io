@@ -28,7 +28,10 @@ typography:
   h3_weight: "600"
   h4_size: "16px"
   h4_weight: "600"
+  lead_size: "18px"
+  md_size: "15px"
   small_size: "14px"
+  ui_size: "13px"
   meta_size: "12px"
 
 links:
