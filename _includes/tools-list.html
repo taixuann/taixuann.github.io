@@ -1,7 +1,7 @@
 {% assign current_lang = page.lang | default: site.languages.default %}
 {% assign t = site.data.locales[current_lang] %}
 {% if site.data.tools and site.data.tools.size > 0 %}
-<h2 class="section-title" id="tools">{{ t.home.tools_title }}</h2>
+{% unless include.hide_heading %}<h2 class="section-title" id="tools">{{ t.home.tools_title }}</h2>{% endunless %}
 <div class="tools-list">
   {% for tool in site.data.tools %}
     {% if current_lang == 'vi' %}
@@ -34,5 +34,5 @@
     </article>
   {% endfor %}
 </div>
-<p class="more-link"><a href="{{ t.home.tools_url | relative_url }}">{{ t.home.tools_all_link }}</a></p>
+{% unless include.hide_heading %}<p class="more-link"><a href="{{ t.home.tools_url | relative_url }}">{{ t.home.tools_all_link }}</a></p>{% endunless %}
 {% endif %}

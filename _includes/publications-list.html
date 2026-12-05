@@ -2,52 +2,56 @@
 {% assign t = site.data.locales[current_lang] %}
 {% if site.data.publications and site.data.publications.size > 0 %}
 {% unless include.hide_heading %}<h2 class="section-title" id="publications">{{ t.home.publications_title }}</h2>{% endunless %}
+{% assign pub_groups = site.data.publications | group_by: 'year' | sort: 'name' | reverse %}
 <div class="pub-list">
-  {% for pub in site.data.publications %}
-    {% if current_lang == 'vi' %}
-      {% assign pub_venue = pub.venue_vi | default: pub.venue_en %}
-    {% else %}
-      {% assign pub_venue = pub.venue_en %}
-    {% endif %}
-    {% if pub.pdf and pub.pdf != '' %}
-      {% assign pub_primary_url = pub.pdf | relative_url %}
-    {% elsif pub.doi and pub.doi != '' %}
-      {% assign pub_primary_url = pub.doi %}
-    {% elsif pub.preprint and pub.preprint != '' %}
-      {% assign pub_primary_url = pub.preprint %}
-    {% else %}
-      {% assign pub_primary_url = '' %}
-    {% endif %}
-    <article class="pub-item pub-no-figure">
-      <div class="pub-meta">
-        <h3 class="pub-title">{% if pub_primary_url != '' %}<a href="{{ pub_primary_url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
-        {% if pub.authors and pub.authors.size > 0 %}
-          <p class="pub-authors">
-            {%- for author in pub.authors -%}
-              {%- unless forloop.first -%}, {% endunless -%}
-              {%- if author.url and author.url != '' -%}
-                <a href="{{ author.url }}"{% if author.self %} class="pub-author-self"{% endif %} target="_blank" rel="noopener">{{ author.name }}</a>
-              {%- elsif author.self -%}
-                <span class="pub-author-self">{{ author.name }}</span>
-              {%- else -%}
-                {{ author.name }}
-              {%- endif -%}
-            {%- endfor -%}
-          </p>
-        {% endif %}
-        {% if pub_venue and pub_venue != '' %}
-          <p class="pub-venue">{{ pub_venue }}{% if pub.year and pub.year != '' %}, {{ pub.year }}{% endif %}</p>
-        {% endif %}
-        {% if pub.pdf != '' or pub.preprint != '' or pub.doi != '' or pub.code != '' %}
-          <div class="pub-links">
-            {%- if pub.pdf and pub.pdf != '' -%}<a class="pub-link pub-link-pdf" href="{{ pub.pdf | relative_url }}" target="_blank" rel="noopener"><svg class="pub-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>{{ t.publications.pdf }}</a>{%- endif -%}
-            {%- if pub.preprint and pub.preprint != '' -%}<a class="pub-link" href="{{ pub.preprint }}" target="_blank" rel="noopener">{{ t.publications.preprint }}</a>{%- endif -%}
-            {%- if pub.doi and pub.doi != '' -%}<a class="pub-link" href="{{ pub.doi }}" target="_blank" rel="noopener">{{ t.publications.doi }}</a>{%- endif -%}
-            {%- if pub.code and pub.code != '' -%}<a class="pub-link" href="{{ pub.code }}" target="_blank" rel="noopener">{{ t.publications.code }}</a>{%- endif -%}
-          </div>
-        {% endif %}
-      </div>
-    </article>
+  {% for group in pub_groups %}
+    <h3 class="pub-year">{{ group.name }}</h3>
+    {% for pub in group.items %}
+      {% if current_lang == 'vi' %}
+        {% assign pub_venue = pub.venue_vi | default: pub.venue_en %}
+      {% else %}
+        {% assign pub_venue = pub.venue_en %}
+      {% endif %}
+      {% if pub.pdf and pub.pdf != '' %}
+        {% assign pub_primary_url = pub.pdf | relative_url %}
+      {% elsif pub.doi and pub.doi != '' %}
+        {% assign pub_primary_url = pub.doi %}
+      {% elsif pub.preprint and pub.preprint != '' %}
+        {% assign pub_primary_url = pub.preprint %}
+      {% else %}
+        {% assign pub_primary_url = '' %}
+      {% endif %}
+      <article class="pub-item pub-no-figure">
+        <div class="pub-meta">
+          <h4 class="pub-title">{% if pub_primary_url != '' %}<a href="{{ pub_primary_url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>
+          {% if pub.authors and pub.authors.size > 0 %}
+            <p class="pub-authors">
+              {%- for author in pub.authors -%}
+                {%- unless forloop.first -%}, {% endunless -%}
+                {%- if author.url and author.url != '' -%}
+                  <a href="{{ author.url }}"{% if author.self %} class="pub-author-self"{% endif %} target="_blank" rel="noopener">{{ author.name }}</a>
+                {%- elsif author.self -%}
+                  <span class="pub-author-self">{{ author.name }}</span>
+                {%- else -%}
+                  {{ author.name }}
+                {%- endif -%}
+              {%- endfor -%}
+            </p>
+          {% endif %}
+          {% if pub_venue and pub_venue != '' %}
+            <p class="pub-venue">{{ pub_venue }}{% if pub.year and pub.year != '' %}, {{ pub.year }}{% endif %}</p>
+          {% endif %}
+          {% if pub.pdf != '' or pub.preprint != '' or pub.doi != '' or pub.code != '' %}
+            <div class="pub-links">
+              {%- if pub.pdf and pub.pdf != '' -%}<a class="pub-link pub-link-pdf" href="{{ pub.pdf | relative_url }}" target="_blank" rel="noopener"><svg class="pub-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>{{ t.publications.pdf }}</a>{%- endif -%}
+              {%- if pub.preprint and pub.preprint != '' -%}<a class="pub-link" href="{{ pub.preprint }}" target="_blank" rel="noopener">{{ t.publications.preprint }}</a>{%- endif -%}
+              {%- if pub.doi and pub.doi != '' -%}<a class="pub-link" href="{{ pub.doi }}" target="_blank" rel="noopener">{{ t.publications.doi }}</a>{%- endif -%}
+              {%- if pub.code and pub.code != '' -%}<a class="pub-link" href="{{ pub.code }}" target="_blank" rel="noopener">{{ t.publications.code }}</a>{%- endif -%}
+            </div>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
   {% endfor %}
 </div>
 {% endif %}

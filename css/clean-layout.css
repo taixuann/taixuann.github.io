@@ -181,81 +181,119 @@ hr {
   }
 }
 
-/* Text-only hero & Experience timeline */
+/* Text-only hero & Academic CV Experience / Education */
 .profile.profile-text-only {
   justify-content: flex-start;
   margin-bottom: 24px;
 }
 
-.exp-list {
-  position: relative;
-  padding-left: 24px;
-  margin: 12px 0 18px;
-  border-left: 1.5px solid var(--border);
+.cv-list {
+  margin: 10px 0 6px;
 }
 
-.exp-item {
-  position: relative;
-  padding: 0 0 22px;
+.cv-item {
+  padding: 10px 0 18px;
 }
 
-.exp-item:last-child {
-  padding-bottom: 4px;
-}
-
-.exp-item::before {
-  content: "";
-  position: absolute;
-  left: -29px;
-  top: 6px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 2px solid var(--fg-soft);
-}
-
-.exp-period {
-  font: 12px/1.4 var(--mono);
-  color: var(--muted);
-  margin-bottom: 3px;
-}
-
-.exp-body {
-  min-width: 0;
-}
-
-.exp-heading {
+.cv-header {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 4px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-.exp-role {
+.cv-org {
   font-size: 16px;
   font-weight: 600;
   color: var(--fg);
 }
 
-.exp-role a {
+.cv-org a {
   color: var(--fg);
 }
 
-.exp-role a:hover {
+.cv-org a:hover {
   color: var(--accent);
 }
 
-.exp-org {
+.cv-period {
+  font: 12px/1.4 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cv-role {
   font-size: 14px;
+  font-style: italic;
+  color: var(--fg-soft);
+  margin: 2px 0 6px;
+}
+
+.cv-bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--fg-soft);
 }
 
-.exp-summary {
-  font-size: 14px;
+.cv-bullets li {
+  margin-bottom: 4px;
+}
+
+.cv-bullets strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.pub-year {
+  font: 600 13px/1.4 var(--mono);
   color: var(--muted);
-  line-height: 1.55;
-  margin: 0;
+  margin: 14px 0 4px;
+  letter-spacing: .04em;
+}
+
+.contact-list {
+  margin-top: 8px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.contact-label {
+  font: 12px/1.4 var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.contact-value {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+
+.copy-btn {
+  font: 12px/1 var(--mono);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg-soft);
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Publications list */

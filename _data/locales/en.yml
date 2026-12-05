@@ -49,9 +49,10 @@ about_page:
 home:
   about_title: "About"
   experience_title: "Experience"
+  education_title: "Education"
   publications_title: "Publications"
   tools_title: "Tools"
-  tools_all_link: "All projects & tools →"
+  tools_all_link: "All tools →"
   tools_url: "/work/"
   writing_title: "Writing"
   writing_all_link: "All writing →"
@@ -60,6 +61,10 @@ home:
   recent_intro: "The most recent projects and articles."
   archive_link: "View the archive →"
   archive_url: "/archive/"
+
+contact_page:
+  title: "Contact"
+  intro: "Reach out by email or find me on GitHub and LinkedIn."
 
 publications:
   pdf: "PDF"
@@ -77,9 +82,9 @@ tools:
   details_label: "Details →"
 
 work:
-  title: "Tools & Projects"
-  intro: "Selected research instrumentation and open-source tools."
-  count_label: "PROJECTS"
+  title: "Tools"
+  intro: "Open-source tools and templates built for research workflows."
+  count_label: "TOOLS"
   default_role_label: "ROLE"
   code_label: "Code ↗"
   demo_label: "Live demo ↗"

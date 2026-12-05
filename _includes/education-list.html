@@ -1,0 +1,23 @@
+{% assign current_lang = page.lang | default: site.languages.default %}
+{% assign t = site.data.locales[current_lang] %}
+{% if site.data.education and site.data.education.size > 0 %}
+<h2 class="section-title" id="education">{{ t.home.education_title }}</h2>
+<div class="cv-list">
+  {% for item in site.data.education %}
+    <article class="cv-item">
+      <div class="cv-header">
+        <span class="cv-org">{{ item.org }}</span>
+        <span class="cv-period">{{ item.period }}</span>
+      </div>
+      {% if item.role and item.role != '' %}<p class="cv-role">{{ item.role }}</p>{% endif %}
+      {% if item.highlights and item.highlights.size > 0 %}
+        <ul class="cv-bullets">
+          {% for h in item.highlights %}
+            <li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </article>
+  {% endfor %}
+</div>
+{% endif %}

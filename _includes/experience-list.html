@@ -2,19 +2,21 @@
 {% assign t = site.data.locales[current_lang] %}
 {% if site.data.experience and site.data.experience.size > 0 %}
 <h2 class="section-title" id="experience">{{ t.home.experience_title }}</h2>
-<div class="exp-list">
+<div class="cv-list">
   {% for item in site.data.experience %}
-    <article class="exp-item">
-      <div class="exp-period">{{ item.period }}</div>
-      <div class="exp-body">
-        <div class="exp-heading">
-          <span class="exp-role">{% if item.url and item.url != '' %}<a href="{{ item.url | relative_url }}">{{ item.role }}</a>{% else %}{{ item.role }}{% endif %}</span>
-          <span class="exp-org">{{ item.org }}</span>
-        </div>
-        {% if item.summary and item.summary != '' %}
-          <p class="exp-summary">{{ item.summary }}</p>
-        {% endif %}
+    <article class="cv-item">
+      <div class="cv-header">
+        <span class="cv-org">{% if item.url and item.url != '' %}<a href="{{ item.url | relative_url }}">{{ item.org }}</a>{% else %}{{ item.org }}{% endif %}</span>
+        <span class="cv-period">{{ item.period }}</span>
       </div>
+      {% if item.role and item.role != '' %}<p class="cv-role">{{ item.role }}</p>{% endif %}
+      {% if item.highlights and item.highlights.size > 0 %}
+        <ul class="cv-bullets">
+          {% for h in item.highlights %}
+            <li>{{ h | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
     </article>
   {% endfor %}
 </div>

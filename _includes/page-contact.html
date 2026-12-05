@@ -1,0 +1,59 @@
+{% assign current_lang = page.lang | default: site.languages.default %}
+{% assign t = site.data.locales[current_lang] %}
+<div class="page-heading">
+  <div>
+    <h1 class="page-title">{{ t.contact_page.title }}</h1>
+    <p class="page-intro">{{ t.contact_page.intro }}</p>
+  </div>
+</div>
+
+<div class="contact-list">
+  {% if site.author.email and site.author.email != '' %}
+    <div class="contact-row">
+      <span class="contact-label">Email</span>
+      <div class="contact-value">
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <button type="button" class="copy-btn" data-copy="{{ site.author.email }}">Copy</button>
+      </div>
+    </div>
+  {% endif %}
+  {% if site.author.github and site.author.github != '' %}
+    <div class="contact-row">
+      <span class="contact-label">GitHub</span>
+      <div class="contact-value"><a href="{{ site.author.github }}" target="_blank" rel="noopener">{{ site.author.github | remove: 'https://' }}</a></div>
+    </div>
+  {% endif %}
+  {% if site.author.linkedin and site.author.linkedin != '' %}
+    <div class="contact-row">
+      <span class="contact-label">LinkedIn</span>
+      <div class="contact-value"><a href="{{ site.author.linkedin }}" target="_blank" rel="noopener">{{ site.author.linkedin | remove: 'https://www.' | remove: 'https://' }}</a></div>
+    </div>
+  {% endif %}
+  {% if site.author.cv and site.author.cv != '' %}
+    <div class="contact-row">
+      <span class="contact-label">CV</span>
+      <div class="contact-value"><a href="{{ site.author.cv | relative_url }}" target="_blank" rel="noopener">Nguyen-Xuan-Tai_academic-cv.pdf</a></div>
+    </div>
+  {% endif %}
+  {% if site.author.location and site.author.location != '' %}
+    <div class="contact-row">
+      <span class="contact-label">Location</span>
+      <div class="contact-value">{{ site.author.location }}</div>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+        });
+      }
+    });
+  });
+</script>
