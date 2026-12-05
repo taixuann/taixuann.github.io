@@ -14,25 +14,39 @@ navigation:
   cv: "CV"
 
 about:
-  - "Tôi là [vai trò của bạn], tập trung vào [lĩnh vực chuyên môn chính của bạn]."
-  - "Công việc của tôi trải rộng trên [lĩnh vực một], [lĩnh vực hai] và [lĩnh vực ba]. Tôi đặc biệt quan tâm đến [những chủ đề bạn quan tâm]."
-  - "Tại đây bạn sẽ tìm thấy tuyển tập các dự án và bài viết tôi đã thực hiện."
+  - "Tôi là nhà nghiên cứu về Khoa học Vật liệu Tiên tiến và Công nghệ Nano, tốt nghiệp thủ khoa tại Trường Đại học Khoa học và Công nghệ Hà Nội (USTH) (Hạng 1, GPA 17.01/20.00)."
+  - "Nghiên cứu của tôi tập trung vào điện tử vật lý, động lực học điện tích tại bề mặt tiếp xúc và linh kiện memristor sinh học phân tử cho tính toán mô phỏng thần kinh, cùng với phát triển thiết bị đo lường nhiệt độ thấp và phần mềm nghiên cứu mã nguồn mở."
+  - "Tại đây bạn sẽ tìm thấy tuyển tập các dự án nghiên cứu, hệ thống thiết bị, công cụ phần mềm và bài viết tôi đã thực hiện."
 
 about_page:
   title: "Giới thiệu"
-  intro: "Tóm tắt ngắn gọn về những gì bạn làm và điều bạn quan tâm. Nội dung này hiển thị ngay dưới tên của bạn trên trang Giới thiệu."
+  intro: "Nhà nghiên cứu Khoa học Vật liệu & Điện tử Vật lý — Thủ khoa ngành Khoa học Vật liệu Tiên tiến & Công nghệ Nano, USTH (Hạng 1, GPA 17.01/20.00)."
   sections:
-    - title: "Quá trình học tập và làm việc"
+    - title: "Tổng quan nghiên cứu"
       paragraphs:
-        - "Thay thế đoạn này bằng thông tin về học vấn, con đường sự nghiệp hoặc cách bạn bắt đầu. Chỉ cần khoảng hai đến ba câu."
-        - "Đoạn thứ hai này có thể bổ sung thêm chi tiết: bạn đã học gì, từng làm việc ở đâu, hoặc điều gì đã định hình cách bạn tiếp cận lĩnh vực của mình."
-    - title: "Lĩnh vực nghiên cứu và công việc"
+        - "Tại Phòng thí nghiệm Vật liệu Tiên tiến và Ứng dụng (LAMA, USTH) dưới sự hướng dẫn của TS. Nguyễn Văn Quyền, tôi nghiên cứu cách quá trình proton hóa điện hóa và trạng thái hóa học bề mặt chi phối chuyển mạch bay hơi và chuyển mạch tương tự trong các tiếp giáp thanh chéo polydopamine (PDA) lắng đọng điện hóa."
+        - "Trong thời gian thực tập nghiên cứu tại Phòng thí nghiệm Điện tử Phân tử thuộc Viện Công nghệ Guangdong Technion Israel (GTIIT), tôi khảo sát động lực học synapse theo thời gian và xây dựng quy trình đo độ bền xung tùy biến, chứng minh chuyển mạch truyền electron ghép cặp proton (PCET) ổn định qua 10⁶ chu kỳ."
+        - "Song song với vật lý linh kiện, công việc của tôi chú trọng thiết kế thiết bị thực nghiệm và mô phỏng tính toán: hệ thống cryostat nhiệt độ thấp 80 K dạng mô-đun kèm mô hình truyền nhiệt tức thời bằng Python, mô phỏng quang học và quang nhiệt cho mảng hạt nano plasmonic bằng Lumerical FDTD và sai phân hữu hạn, cùng các quy trình đo tự động bằng LabVIEW và Python cho phép đo xung nhanh và mô phỏng tính dẻo synapse (STP/PPF)."
+        - "Tôi đang chuẩn bị cho chương trình nghiên cứu sinh tiến sĩ bắt đầu từ mùa thu 2026, hướng tới kết nối vật lý bề mặt cơ bản với phần cứng mô phỏng thần kinh sinh học."
+    - title: "Hướng nghiên cứu quan tâm"
       paragraphs:
-        - "Mô tả các lĩnh vực bạn tập trung hàng ngày: những loại bài toán, công nghệ hoặc câu hỏi nghiên cứu mà bạn dành phần lớn thời gian."
-        - "Thêm một đoạn thứ hai nếu bạn muốn đi sâu hơn vào một mối quan tâm hoặc chuyên môn cụ thể."
-    - title: "Cách tôi tiếp cận dự án"
+        - "Linh kiện mô phỏng thần kinh & Synapse: Memristor hữu cơ, tính dẻo ngắn hạn (STP), tăng cường xung kép (PPF) và điện tử vật lý mô phỏng sinh học."
+        - "Vật lý chuyển mạch bề mặt: Truyền electron ghép cặp proton (PCET), động học oxy hóa khử điện hóa và động lực học hồi phục trạng thái dẫn."
+        - "Thiết bị đo lường nhiệt độ thấp & điện tử: Vận chuyển điện tích biến thiên theo nhiệt độ, thiết kế buồng chân không/cryostat và hệ thống đo xung tự động."
+        - "Mô hình hóa & mô phỏng đa vật lý: Phân tích nhiệt sai phân hữu hạn bằng Python, mô phỏng quang học FDTD và vận chuyển điện động lực học."
+    - title: "Học vấn & giải thưởng"
       paragraphs:
-        - "Mô tả phong cách làm việc hoặc các giá trị của bạn: bạn tối ưu cho điều gì, cách bạn ra quyết định, hoặc người cộng tác có thể kỳ vọng gì ở bạn."
+        - "Cử nhân Khoa học Vật liệu Tiên tiến và Công nghệ Nano (AMSN), Trường Đại học Khoa học và Công nghệ Hà Nội (USTH), 10/2022 – 08/2026. Tốt nghiệp Thủ khoa (Hạng 1 toàn ngành, GPA 17.01/20.00). Khóa luận: Fabrication and Characterization of Polydopamine-based Crossbar Devices."
+        - "Học bổng & Giải thưởng: Học bổng Khuyến khích Học tập USTH (2023–2025), Học bổng Sáng kiến Kiến tạo Tương lai (2025–2026), Giải thưởng Xuất sắc của Hiệu trưởng (2022–2025) và Học bổng Thực tập USTH (2025–2026)."
+    - title: "Công bố khoa học"
+      paragraphs:
+        - "Nguyen, T. X., Le, T., Tran, V. T., Nguyen, Q. — Electric Field-Driven Interfacial Proton-Coupled Electron Transfer in Protonated Polydopamine Junctions. Đã nộp tới Nano Letters."
+    - title: "Cập nhật gần đây"
+      paragraphs:
+        - "10/2026: Nộp hồ sơ nghiên cứu sinh tiến sĩ kỳ mùa thu 2026 (bao gồm NTU MSE)."
+        - "08/2026: Tốt nghiệp Thủ khoa (Hạng 1, GPA 17.01/20.00), Cử nhân Khoa học Vật liệu Tiên tiến và Công nghệ Nano, USTH."
+        - "06/2026: Hoàn thành kỳ nghiên cứu thỉnh giảng tại Phòng thí nghiệm Điện tử Phân tử, GTIIT; chứng minh độ bền 10⁶ chu kỳ trên thanh chéo PDA PCET."
+        - "05/2026: Hoàn thành thiết kế, lắp ráp và kiểm chứng ở 80 K cho hệ thống cryostat nhiệt độ thấp dạng mô-đun."
 
 home:
   about_title: "Giới thiệu"
@@ -54,7 +68,7 @@ work:
 
 writing:
   title: "Bài viết"
-  intro: "Ghi chú về trí tuệ nhân tạo và kỹ thuật phần mềm."
+  intro: "Ghi chú về điện tử vật lý, thiết bị đo lường và phần mềm nghiên cứu."
   count_label: "BÀI VIẾT"
   default_category: "Ghi chú"
   read_suffix: "phút"

@@ -1,11 +1,11 @@
 locale: "en-US"
-title: "Your Name"
-description: "Software Engineer and Researcher"
+title: "Tai Nguyen Xuan"
+description: "Materials Science & Physical Electronics Researcher — interfacial PCET memristors, cryogenic instrumentation, and open-source research tools."
 url: "https://taixuann.github.io"
 baseurl: ""
 repository: "taixuann/taixuann.github.io"
 timezone: "Asia/Ho_Chi_Minh"
-logo: "/images/profile.svg"
+logo: "/images/profile.jpg"
 
 template:
   license_year: 2026
@@ -22,15 +22,15 @@ discussions:
   category_id: ""
 
 author:
-  name: "Your Name"
-  role: "Your Role"
-  education: "Your Second Role or Field of Study"
-  location: "Your City, Country"
-  email: ""
-  avatar: "/images/profile.svg"
-  cv: ""
+  name: "Tai Nguyen Xuan"
+  role: "Materials Science & Physical Electronics Researcher"
+  education: "B.S. Advanced Materials Science & Nanotechnology, USTH (Valedictorian)"
+  location: "Hanoi, Vietnam"
+  email: "taiixuann@gmail.com"
+  avatar: "/images/profile.jpg"
+  cv: "/files/Nguyen-Xuan-Tai_academic-cv.pdf"
   github: "https://github.com/taixuann"
-  linkedin: "https://www.linkedin.com/in/yourname"
+  linkedin: "https://www.linkedin.com/in/tai-nguyen-xuan/"
   scholar: ""
   orcid: ""
 

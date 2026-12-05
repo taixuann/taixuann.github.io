@@ -14,25 +14,39 @@ navigation:
   cv: "CV"
 
 about:
-  - "I'm a [your role], focused on [your main area of expertise]."
-  - "My work spans [field one], [field two], and [field three]. I'm particularly interested in [the topics you care about]."
-  - "Here you'll find a selection of the projects and articles I've worked on."
+  - "I am a researcher in Advanced Materials Science and Nanotechnology and a graduate of the University of Science and Technology of Hanoi (USTH), where I graduated as class valedictorian (Rank 1st, GPA 17.01/20.00)."
+  - "My research focuses on physical electronics, interfacial charge dynamics, and biomolecular memristive devices for neuromorphic computing, alongside custom cryogenic instrumentation and open-source research tools."
+  - "Here you'll find a selection of the research projects, instrumentation work, software tools, and articles I have worked on."
 
 about_page:
   title: "About me"
-  intro: "A short summary of what you do and what you care about. This appears right under your name on the About page."
+  intro: "Materials Science & Physical Electronics Researcher — Valedictorian, B.S. Advanced Materials Science & Nanotechnology, USTH (Rank 1st, GPA 17.01/20.00)."
   sections:
-    - title: "Background"
+    - title: "Research overview"
       paragraphs:
-        - "Replace this with a paragraph about your education, career path, or how you got started. Keep it to two or three sentences."
-        - "This second paragraph can add more detail: what you studied, where you've worked, or what shaped how you approach your field."
-    - title: "What I work on"
+        - "At the Laboratory of Advanced Materials and Application (LAMA, USTH) under the supervision of Dr. Nguyen Van Quyen, I investigate how electrochemical protonation and interfacial chemical states govern volatile and analog switching in electrodeposited polydopamine (PDA) crossbar junctions."
+        - "During a visiting research appointment at the Molecular Electronics Lab at Guangdong Technion Israel Institute of Technology (GTIIT), I examined temporal synaptic dynamics and implemented custom pulse-endurance characterization routines, demonstrating stable interfacial proton-coupled electron transfer (PCET) switching across 10⁶ cycles."
+        - "In parallel with device physics, my work emphasizes custom experimental instrumentation and computational modeling: a modular 80 K low-temperature cryostat system with Python-based transient thermal modeling, Lumerical FDTD and finite-difference optical/photothermal simulations of plasmonic nanosphere arrays, and automated LabVIEW and Python characterization routines for fast-pulse electrical testing and synaptic plasticity emulation (STP/PPF)."
+        - "I am preparing for doctoral studies starting in Fall 2026, aiming to connect fundamental interfacial physics with functional, bio-realistic neuromorphic hardware."
+    - title: "Research interests"
       paragraphs:
-        - "Describe the areas you focus on day to day: the kind of problems, technologies, or research questions you spend most of your time on."
-        - "Add a second paragraph if you want to go into more depth about a specific interest or specialization."
-    - title: "How I approach projects"
+        - "Neuromorphic Devices & Synaptic Emulation: Organic memristors, short-term plasticity (STP), paired-pulse facilitation (PPF), and bio-realistic physical electronics."
+        - "Interfacial Switching Physics: Proton-coupled electron transfer (PCET), electrochemical redox kinetics, and conductive state relaxation dynamics."
+        - "Cryogenic & Electrical Instrumentation: Variable-temperature transport, custom vacuum/cryostat design, and automated pulse measurement systems."
+        - "Multiphysics Modeling & Simulation: Python finite-difference thermal analysis, FDTD optical modeling, and electrodynamic transport."
+    - title: "Education & honors"
       paragraphs:
-        - "Describe your working style or values: what you optimize for, how you make decisions, or what a collaborator should expect from you."
+        - "B.S. in Advanced Materials Science and Nanotechnology (AMSN), University of Science and Technology of Hanoi (USTH), Oct 2022 – Aug 2026. Graduated as Valedictorian (Rank 1st in major, GPA 17.01/20.00). Thesis: Fabrication and Characterization of Polydopamine-based Crossbar Devices."
+        - "Honors & Scholarships: USTH Merit Scholarship (2023–2025), Shaping the Future Initiative Scholarship (2025–2026), Rector's Award of Excellence (2022–2025), and USTH Internship Scholarship (2025–2026)."
+    - title: "Publication"
+      paragraphs:
+        - "Nguyen, T. X., Le, T., Tran, V. T., Nguyen, Q. — Electric Field-Driven Interfacial Proton-Coupled Electron Transfer in Protonated Polydopamine Junctions. Submitted to Nano Letters."
+    - title: "Recent updates"
+      paragraphs:
+        - "Oct 2026: Submitted doctoral applications for Fall 2026 admission (including NTU MSE)."
+        - "Aug 2026: Graduated as Valedictorian (Rank 1st, GPA 17.01/20.00), B.S. in Advanced Materials Science and Nanotechnology, USTH."
+        - "Jun 2026: Completed visiting research appointment at the Molecular Electronics Lab, GTIIT; demonstrated 10⁶-cycle endurance in PCET PDA crossbars."
+        - "May 2026: Completed design, assembly, and 80 K cryogenic validation of modular low-temperature cryostat."
 
 home:
   about_title: "About"
@@ -54,7 +68,7 @@ work:
 
 writing:
   title: "Writing"
-  intro: "Notes on artificial intelligence and software engineering."
+  intro: "Notes on physical electronics, instrumentation, and research software."
   count_label: "ARTICLES"
   default_category: "Notes"
   read_suffix: "min"
