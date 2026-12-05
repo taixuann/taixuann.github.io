@@ -11,7 +11,7 @@ read_time: 3
 excerpt: "How I use AI as a copilot for routine lab and data work while keeping the scientific questions, experimental design, and interpretation strictly human-led."
 ---
 
-I am a materials scientist from Hanoi, graduated from the University of Science and Technology of Hanoi (USTH) in Advanced Materials Science and Nanotechnology. I am not a trained programmer—I build small tools for my own research with AI as my copilot, and I stay the pilot.
+I am a materials scientist from Hanoi, graduated from the University of Science and Technology of Hanoi (USTH) in Advanced Materials Science and Nanotechnology. I am not a trained programmer; I build small tools for my own research with AI as my copilot, and I stay the pilot.
 
 ## Thinking vs. Routine Work
 
@@ -31,7 +31,7 @@ This mirrors a broader shift in experimental science: in a *Nature Chemical Engi
 
 ## Ongoing Research Directions
 
-Alongside these tools, my experimental and computational research focuses on charge transport at interfaces—how conductive states form, relax, and can be controlled:
+Alongside these tools, my experimental and computational research focuses on charge transport at interfaces (how conductive states form, relax, and can be controlled):
 
 - **[Protonated Polydopamine Asymmetric Junctions](/#publications):** investigating electric field-driven interfacial proton displacement and volatile switching in `ITO/PDA–H⁺/eC/Cu` junctions.
 - **[Low-Temperature Cryostat System](/entries/low-temperature-cryostat-system/):** modular 77 K–350 K cryostat development for cryogenic electrical transport characterization.

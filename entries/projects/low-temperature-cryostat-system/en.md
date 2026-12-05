@@ -29,7 +29,7 @@ The platform pairs an **SS304L** outer vacuum jacket and inner rod with an **OFH
 
 ## Team & Supervision
 
-- **Project Team:** Nguyen Xuan Tai (Group Leader), Nguyen Tien Dat, Tran Phan Sang, Nguyen Minh Tam — Department of Advanced Materials Science and Nanotechnology (AMSN), USTH
+- **Project Team:** Nguyen Xuan Tai (Group Leader), Nguyen Tien Dat, Tran Phan Sang, Nguyen Minh Tam (Department of Advanced Materials Science and Nanotechnology, USTH)
 - **Supervisors:** Dr. Nguyen Van Quyen (AMSN Department, USTH) and Nguyen Van Huan (An Tai Loc Trading and Service Co., Ltd.)
 - **Host Laboratory:** Laboratory of Advanced Materials and Application (LAMA), University of Science and Technology of Hanoi (USTH)
 
@@ -87,7 +87,7 @@ Active thermal regulation is handled by a custom hardware/software loop:
 3. **Cryogenic Testing (LN₂ in EPS Foam Cooler + He Purge):**
    - Immersing the outer jacket in liquid nitrogen inside a temporary **EPS foam cooler** with helium purge cooled the stage from **275 K to ~190 K** in **82.0 s** and held a stable equilibrium at **190 K** for **619.0 s** without drift.
    - The 190 K floor reflected rapid LN₂ boil-off and heat leakage of the temporary foam cooler rather than a control limit.
-   - Dynamic PID tracking was verified across large cryogenic steps between **160 K and 300 K**—including **190 → 200 K** (194.5 s), **200 → 220 K** (224.5 s), **220 → 287 K** (220.5 s), **287 → 300 K** (494.5 s), **300 → 250 K** (236.0 s), and **250 → 220 K** (140.5 s)—with negligible steady-state error and no sustained oscillations.
+   - Dynamic PID tracking was verified across large cryogenic steps between **160 K and 300 K** (including **190 → 200 K** in 194.5 s, **200 → 220 K** in 224.5 s, **220 → 287 K** in 220.5 s, **287 → 300 K** in 494.5 s, **300 → 250 K** in 236.0 s, and **250 → 220 K** in 140.5 s) with negligible steady-state error and no sustained oscillations.
 
 ![Ambient PID Step and Resistivity](/images/projects/cryostat/cryostat_pid_normal_resistivity.png)
 *(A) Ambient PID step response (310 K → 350 K) and (B) synchronized 4-probe sample resistance tracking without hysteresis.*

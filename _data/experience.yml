@@ -14,14 +14,14 @@
     - "Fabricated electrodeposited **ITO/PDA–H⁺/eC/Cu** asymmetric junctions exhibiting reproducible unipolar volatile threshold switching (**ON/OFF ~ 10³**)."
     - "Built automated **LabVIEW and Python** routines for fast-pulse switching, endurance, and transient characterization."
 
-- org: "Low-Temperature Cryostat System — LAMA, USTH"
+- org: "Low-Temperature Cryostat System, LAMA (USTH)"
   period: "Nov 2025 – Mar 2026"
   role: "Project Group Leader · Supervisor: Dr. Quyen Van Nguyen"
   url: "/entries/low-temperature-cryostat-system/"
   highlights:
     - "Designed and integrated a **modular low-temperature cryostat** with custom PCBs, **±0.4 K** PID control, and **Python 3D FDE** thermal modeling."
 
-- org: "Plasmonic Structures Simulation — USTH"
+- org: "Plasmonic Structures Simulation, USTH"
   period: "Apr 2024 – Jun 2025"
   role: "Research Assistant · Supervisors: Dr. Hoang Thi Hong Cam, Assoc. Prof. Nguyen Van Quynh"
   url: "/entries/plasmonic-structures/"

@@ -1,6 +1,6 @@
 locale: "en-US"
 title: "Tai Nguyen Xuan"
-description: "Materials Science & Physical Electronics Researcher — interfacial PCET memristors, cryogenic instrumentation, and open-source research tools."
+description: "Materials science researcher working on interfacial charge transport, protonated polydopamine junctions, low-temperature instrumentation, and small research tools."
 url: "https://taixuann.github.io"
 baseurl: ""
 repository: "taixuann/taixuann.github.io"
@@ -23,7 +23,7 @@ discussions:
 
 author:
   name: "Tai Nguyen Xuan"
-  role: "Materials Science & Physical Electronics Researcher"
+  role: "Materials Science Researcher"
   education: "USTH"
   location: "Hanoi, Vietnam"
   email: "taiixuann@gmail.com"

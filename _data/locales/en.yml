@@ -14,24 +14,25 @@ navigation:
   cv: "CV"
 
 about:
-  - "I am a materials science researcher from Hanoi and a graduate of the University of Science and Technology of Hanoi (USTH) in Advanced Materials Science and Nanotechnology (Valedictorian)."
-  - "My work focuses on charge transport at interfaces — how conductive states form, relax, and can be controlled — across protonated polydopamine junctions, low-temperature cryostat instrumentation, and open-source research tools."
-  - "Below are my experience, publications, research tools, and writing."
+  - "I am a materials science graduate from the University of Science and Technology of Hanoi (USTH), currently applying to PhD programs. I study how interfacial processes and material composition govern charge transport, and how conductive states form and relax."
+  - "Alongside experimental and simulation work, I build small research tools (RawView, rstack) with AI as a copilot so routine data and formatting work stays out of the way of experimental thinking."
 
 about_page:
   title: "About me"
-  intro: "Materials Science & Physical Electronics Researcher — B.S. in Advanced Materials Science & Nanotechnology, USTH (Valedictorian)."
+  intro: "Materials science graduate from USTH, currently applying to PhD programs."
   sections:
-    - title: "Research overview"
+    - title: "Background"
       paragraphs:
-        - "I am interested in charge transport at interfaces: how conductive states form, relax, and can be controlled in molecular and thin-film junctions."
-        - "At the Laboratory of Advanced Materials and Application (LAMA, USTH) under Dr. Quyen Van Nguyen, and during a visiting research appointment at the Molecular Electronics Lab (GTIIT), I studied electrodeposited protonated polydopamine junctions (ITO/PDA–H⁺/eC/Cu) that show reproducible unipolar volatile threshold switching across >10⁶ pulsed cycles."
-        - "Alongside device characterization, I build my own experimental and software tools: a modular low-temperature cryostat with Python thermal modeling, plasmonic FDTD/thermal simulations, and open-source utilities like RawView and rstack so AI can handle routine data/workflow steps while I focus on experimental design and physics."
-    - title: "Research interests"
+        - "I grew up in Lam Dong, Vietnam, where I studied French through high school before choosing USTH for its bilingual environment. In my first year, I became drawn to Fundamental Physics (thermodynamics, optics, and electricity) and started undergraduate research early, eventually graduating first in my major."
+    - title: "Research path"
       paragraphs:
-        - "Interfacial Charge Transport & Switching: Proton-coupled electron transfer (PCET), electrochemical protonation, and volatile threshold switching in organic junctions."
-        - "Cryogenic & Electrical Instrumentation: Modular vacuum/cryostat hardware, PID temperature control, and automated pulse characterization."
-        - "Multiphysics Modeling & Research Tooling: Finite-difference thermal analysis, FDTD optical modeling, and reproducible scientific workflows."
+        - "Plasmonic nanoparticle arrays: I started with Lumerical FDTD and HEAT simulations of Au and Au@Ag nanoparticle arrays on silicon under Dr. Hoang Thi Hong Cam. A hexagonal 70 nm AuNP array with 5 nm spacing gave an estimated 10 K steady-state temperature rise and a 4.6 ns single-particle thermal response. That project taught me to check code against theory before repeating a run."
+        - "Modular low-temperature cryostat: For my final-year group project under Dr. Quyen Van Nguyen, I led the build of a modular cryostat in three months. We combined Python-based CAD, finite-difference thermal modeling, and a direct thermal-contact revision after a valve leak to cool the stage to approximately 80 K, close to liquid nitrogen temperature (77 K)."
+        - "Protonated polydopamine junctions: In an internship at LAMA (USTH), I designed chronoamperometric protonation experiments for electrodeposited PDA films. Pristine PDA remained largely inactive, whereas 92 of nearly 100 protonated devices across three batches switched reproducibly for at least 50 cycles (over 500 cycles in an initial device). During a two-week visit to the Molecular Electronics Lab at Guangdong Technion (GTIIT), I built a two-terminal endurance routine on a Keysight B1500A in two days that showed stable switching past 10⁶ cycles, along with transient responses consistent with an interfacial proton-coupled electron transfer (PCET) mechanism that is still being verified."
+        - "Direction: In doctoral training, I want to deepen my understanding of interfacial charge transport, test proposed mechanisms rigorously, and carry materials work from molecules through devices toward working systems."
+    - title: "Tools and mentoring"
+      paragraphs:
+        - "I build small, local-first tools (RawView, rstack) so AI handles routine parsing and workflow tracking while scientific decisions stay human-led. Outside the lab, I tutored fellow undergraduates in physics and chemistry and led hands-on STEM outreach with the USTH Science Art Club."
 
 home:
   about_title: "About"

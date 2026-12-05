@@ -22,7 +22,7 @@ excerpt: "An offline, strictly read-only desktop viewer and agentic CLI for labo
 
 ## Core Design Principles
 
-- **100% Offline & Local:** Zero telemetry and zero cloud dependencies—experimental runs stay on the researcher's machine.
+- **100% Offline & Local:** Zero telemetry and zero cloud dependencies; experimental runs stay on the researcher's machine.
 - **Strict Read-Only Guarantee:** Never mutates, moves, or tags original raw data files in `data/raw/`. Indexes and caches live outside the project repository.
 - **Rust Core + Native Frontends:** Pairs a fast Rust parsing core with native desktop frontends (SwiftUI on macOS, Tauri on Windows and Linux) and an automation-first CLI.
 - **Smart Filename Grammar Engine:** Extracts structured metadata (`date`, `sample`, `device`, `mode`, `remarks`) from laboratory filename conventions.
