@@ -181,6 +181,77 @@ hr {
   }
 }
 
+/* Text-only hero & Experience timeline */
+.profile.profile-text-only {
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.exp-list {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 155px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.exp-period {
+  font: 13px/1.5 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exp-body {
+  min-width: 0;
+}
+
+.exp-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 5px;
+}
+
+.exp-role {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.exp-role a {
+  color: var(--fg);
+}
+
+.exp-role a:hover {
+  color: var(--accent);
+}
+
+.exp-org {
+  font-size: 14px;
+  color: var(--fg-soft);
+}
+
+.exp-summary {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .exp-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 0;
+  }
+}
+
 /* Publications list */
 .pub-list {
   background: var(--bg);
@@ -193,7 +264,7 @@ hr {
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  padding: 22px 10px;
+  padding: 20px 10px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -281,8 +352,15 @@ hr {
 }
 
 .pub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--accent);
   text-decoration: none;
+}
+
+.pub-icon {
+  flex-shrink: 0;
 }
 
 .pub-link:hover {

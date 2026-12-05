@@ -10,8 +10,6 @@ navigation:
       url: "/work/"
     - title: "Writing"
       url: "/writing/"
-    - title: "Archive"
-      url: "/archive/"
   contact: "Contact"
   cv: "CV"
 
@@ -52,6 +50,7 @@ about_page:
 
 home:
   about_title: "About"
+  experience_title: "Experience"
   publications_title: "Publications"
   tools_title: "Tools"
   tools_all_link: "All projects & tools →"

@@ -40,14 +40,11 @@ languages:
     - code: en
       label: "EN"
       home_url: "/"
-    - code: vi
-      label: "VI"
-      home_url: "/vi/"
 
 appearance:
   accent_color: "#2b2b2b"
   recent_items_on_home: 5
-  background_pattern: "grid"
+  background_pattern: "none"
   theme_mode: "auto"
   font_style: "default"
 
