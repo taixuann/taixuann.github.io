@@ -22,6 +22,8 @@ Research has two kinds of work:
 
 I build small, focused tools so AI can take more of the routine, freeing up time and attention for the thinking. I make the scientific decisions; the tools just clear the way.
 
+![Research question, thinking, routine work with AI copilot, and interpretation](/images/why-i-build.svg)
+
 ## Where This Shows Up
 
 - **[RawView](/entries/raw-viewer/):** reads laboratory instrument files offline and strictly read-only, so inspecting and plotting raw data is no longer a manual bottleneck.

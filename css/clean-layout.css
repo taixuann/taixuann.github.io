@@ -341,6 +341,35 @@ hr {
   border-color: var(--invert-bg);
 }
 
+.about-page.content-page {
+  max-width: none;
+  margin: 0;
+}
+
+.about-page .article-content {
+  max-width: 740px;
+}
+
+.about-quote {
+  margin: 22px 0 6px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--border);
+  color: var(--fg-soft);
+}
+
+.about-quote p {
+  font-style: italic;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.about-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* Publications list */
 .pub-list {
   background: var(--bg);
