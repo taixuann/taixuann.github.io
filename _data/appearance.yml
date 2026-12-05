@@ -1,0 +1,59 @@
+# Single source of truth for typography, heading scale, links, colors, and layout.
+# Values here are emitted as CSS custom properties in _includes/site-assets.html.
+
+layout:
+  max_width: "900px"
+  prose_max_width: "720px"
+  padding_x: "30px"
+
+fonts:
+  google_font: "Inter:wght@400;500;600;700"
+  sans: '"Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif'
+  mono: '"SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", monospace'
+
+typography:
+  base_size: "16px"
+  base_line_height: "1.65"
+  h1_size: "32px"
+  h1_weight: "700"
+  h1_tracking: "-0.025em"
+  h2_size: "20px"
+  h2_weight: "600"
+  h2_tracking: "-0.015em"
+  h3_size: "17px"
+  h3_weight: "600"
+  h4_size: "16px"
+  h4_weight: "600"
+  small_size: "14px"
+  meta_size: "13px"
+
+links:
+  underline_offset: "3px"
+  underline_thickness: "1px"
+  underline_hover_thickness: "1.5px"
+
+colors:
+  light:
+    bg: "#fdfdfd"
+    fg: "#111827"
+    fg_soft: "#374151"
+    muted: "#6b7280"
+    border: "#e5e7eb"
+    accent: "#1d4ed8"
+    accent_hover: "#1e40af"
+    link_underline: "rgba(29, 78, 216, 0.38)"
+    code_bg: "#f3f4f6"
+    invert_bg: "#111827"
+    invert_fg: "#ffffff"
+  dark:
+    bg: "#131518"
+    fg: "#eceef0"
+    fg_soft: "#c8cdd2"
+    muted: "#8f98a1"
+    border: "#2a2e34"
+    accent: "#7aa7ff"
+    accent_hover: "#a5c4ff"
+    link_underline: "rgba(122, 167, 255, 0.45)"
+    code_bg: "#1d2025"
+    invert_bg: "#eceef0"
+    invert_fg: "#131518"

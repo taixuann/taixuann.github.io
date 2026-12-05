@@ -1,4 +1,63 @@
 {% assign asset_version = site.github.build_revision | default: site.time | date: '%s' %}
+{% assign a = site.data.appearance %}
+{% if a.fonts.google_font and a.fonts.google_font != '' %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ a.fonts.google_font }}&display=swap">
+{% endif %}
 <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ '/css/clean-layout.css' | relative_url }}?v={{ asset_version }}">
-<style>:root { --accent-base: {{ site.appearance.accent_color | default: '#00008b' }}; }</style>
+{% if a %}
+<style>
+  :root {
+    --max-width: {{ a.layout.max_width }};
+    --prose-width: {{ a.layout.prose_max_width }};
+    --pad-x: {{ a.layout.padding_x }};
+    --sans: {{ a.fonts.sans }};
+    --mono: {{ a.fonts.mono }};
+    --text-base: {{ a.typography.base_size }};
+    --leading-base: {{ a.typography.base_line_height }};
+    --h1-size: {{ a.typography.h1_size }};
+    --h1-weight: {{ a.typography.h1_weight }};
+    --h1-tracking: {{ a.typography.h1_tracking }};
+    --h2-size: {{ a.typography.h2_size }};
+    --h2-weight: {{ a.typography.h2_weight }};
+    --h2-tracking: {{ a.typography.h2_tracking }};
+    --h3-size: {{ a.typography.h3_size }};
+    --h3-weight: {{ a.typography.h3_weight }};
+    --h4-size: {{ a.typography.h4_size }};
+    --h4-weight: {{ a.typography.h4_weight }};
+    --text-sm: {{ a.typography.small_size }};
+    --text-meta: {{ a.typography.meta_size }};
+    --link-offset: {{ a.links.underline_offset }};
+    --link-thickness: {{ a.links.underline_thickness }};
+    --link-hover-thickness: {{ a.links.underline_hover_thickness }};
+    --bg: {{ a.colors.light.bg }};
+    --fg: {{ a.colors.light.fg }};
+    --fg-soft: {{ a.colors.light.fg_soft }};
+    --muted: {{ a.colors.light.muted }};
+    --border: {{ a.colors.light.border }};
+    --accent: {{ a.colors.light.accent }};
+    --accent-hover: {{ a.colors.light.accent_hover }};
+    --link-underline: {{ a.colors.light.link_underline }};
+    --code-bg: {{ a.colors.light.code_bg }};
+    --invert-bg: {{ a.colors.light.invert_bg }};
+    --invert-fg: {{ a.colors.light.invert_fg }};
+  }
+  :root[data-theme="dark"] {
+    --bg: {{ a.colors.dark.bg }};
+    --fg: {{ a.colors.dark.fg }};
+    --fg-soft: {{ a.colors.dark.fg_soft }};
+    --muted: {{ a.colors.dark.muted }};
+    --border: {{ a.colors.dark.border }};
+    --accent: {{ a.colors.dark.accent }};
+    --accent-hover: {{ a.colors.dark.accent_hover }};
+    --link-underline: {{ a.colors.dark.link_underline }};
+    --code-bg: {{ a.colors.dark.code_bg }};
+    --invert-bg: {{ a.colors.dark.invert_bg }};
+    --invert-fg: {{ a.colors.dark.invert_fg }};
+  }
+</style>
+{% else %}
+<style>:root { --accent-base: {{ site.appearance.accent_color | default: '#1d4ed8' }}; }</style>
+{% endif %}
