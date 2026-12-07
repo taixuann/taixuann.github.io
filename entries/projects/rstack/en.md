@@ -11,7 +11,7 @@ label: "TOOL"
 role: "Creator & Maintainer"
 technologies: [Research Workflow, Claude Code, Codex, Antigravity, Provenance, Python]
 code: "https://github.com/taixuann/rstack"
-demo: ""
+demo: "https://taixuann.github.io/rstack/"
 paper: ""
 excerpt: "A multi-host research workflow plugin that guides a scientific project from initial exploration and experimental design through analysis and manuscript writing."
 ---
@@ -31,4 +31,4 @@ rstack organizes research into state-gated phases (`explore → design → analy
 
 ## Cross-Host Support
 
-Available on GitHub at `taixuann/rstack` and installable across **Claude Code**, **Codex**, **Antigravity**, and **Hermes**, integrating with external tools including `raw-viewer`, `figrecipe`, `zotero-cli`, `qmd`, and `hyperresearch`.
+Documentation is at [taixuann.github.io/rstack](https://taixuann.github.io/rstack/). The source is on GitHub at `taixuann/rstack`, and the plugin is installable across **Claude Code**, **Codex**, **Antigravity**, and **Hermes**, integrating with external tools including `raw-viewer`, `figrecipe`, `zotero-cli`, `qmd`, and `hyperresearch`.
