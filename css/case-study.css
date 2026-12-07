@@ -35,22 +35,27 @@
 .case-study-page .page-title {
   max-width: 720px;
   margin-bottom: 10px;
-  font-size: 34px;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: var(--h1-size, 36px);
+  font-weight: var(--h1-weight, 500);
+  line-height: var(--h1-line-height, 1.12);
+  letter-spacing: var(--h1-tracking, -0.02em);
 }
 
 .case-study-page .page-intro {
-  max-width: 680px;
+  max-width: var(--prose-width, 68ch);
   margin-bottom: 14px;
   color: var(--fg-soft);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: var(--text-intro, 17px);
+  line-height: var(--leading-base, 1.65);
 }
 
 .case-study-header .item-tags {
   margin: 0 0 16px;
-  font: 12px/1.6 var(--mono);
+  font-family: var(--mono);
+  font-size: var(--text-meta, 12px);
+  line-height: 1.6;
 }
 
 .case-study-actions {
@@ -69,7 +74,9 @@
   border-radius: 6px;
   background: transparent;
   color: var(--fg);
-  font: 13px/1.2 var(--mono);
+  font-family: var(--mono);
+  font-size: var(--text-ui, 13px);
+  line-height: 1.2;
   text-decoration: none !important;
   transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
 }
@@ -101,21 +108,26 @@
 }
 
 .case-study-page .article-content {
-  max-width: 720px;
+  max-width: var(--prose-width, 68ch);
   margin: 0 auto;
-  font-size: 17px;
-  line-height: 1.72;
+  font-size: var(--text-base, 16px);
+  line-height: var(--leading-base, 1.65);
 }
 
 .case-study-page .article-content h2 {
   margin: 52px 0 14px;
-  font-size: 26px;
-  line-height: 1.25;
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: var(--h2-size, 24px);
+  font-weight: var(--h2-weight, 500);
+  letter-spacing: var(--h2-tracking, -0.015em);
+  line-height: var(--h2-line-height, 1.18);
 }
 
 .case-study-page .article-content h3 {
   margin-top: 34px;
-  font-size: 20px;
+  font-size: var(--h3-size, 17px);
+  font-weight: var(--h3-weight, 600);
 }
 
 .case-study-page .article-content p {
@@ -195,11 +207,11 @@
   }
 
   .case-study-page .page-title {
-    font-size: 30px;
+    font-size: var(--h1-size, 32px);
   }
 
   .case-study-page .page-intro {
-    font-size: 16px;
+    font-size: var(--text-base, 16px);
   }
 
   .case-study-actions {
@@ -208,7 +220,7 @@
 
   .case-study-button {
     padding: 9px 12px;
-    font-size: 12px;
+    font-size: var(--text-meta, 12px);
   }
 
   .project-grid,

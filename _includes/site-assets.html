@@ -15,17 +15,20 @@
     --pad-x: {{ a.layout.padding_x }};
     --radius-sm: {{ a.layout.radius_sm }};
     --radius-pill: {{ a.layout.radius_pill }};
+    --serif: {{ a.fonts.serif }};
     --sans: {{ a.fonts.sans }};
     --mono: {{ a.fonts.mono }};
     --text-base: {{ a.typography.base_size }};
     --leading-base: {{ a.typography.base_line_height }};
-    --prose-align: {{ a.typography.prose_align | default: 'justify' }};
+    --prose-align: {{ a.typography.prose_align | default: 'left' }};
     --text-intro: {{ a.typography.intro_size }};
     --h1-size: {{ a.typography.h1_size }};
     --h1-weight: {{ a.typography.h1_weight }};
+    --h1-line-height: {{ a.typography.h1_line_height | default: '1.12' }};
     --h1-tracking: {{ a.typography.h1_tracking }};
     --h2-size: {{ a.typography.h2_size }};
     --h2-weight: {{ a.typography.h2_weight }};
+    --h2-line-height: {{ a.typography.h2_line_height | default: '1.18' }};
     --h2-tracking: {{ a.typography.h2_tracking }};
     --h3-size: {{ a.typography.h3_size }};
     --h3-weight: {{ a.typography.h3_weight }};
@@ -39,31 +42,40 @@
     --link-offset: {{ a.links.underline_offset }};
     --link-thickness: {{ a.links.underline_thickness }};
     --link-hover-thickness: {{ a.links.underline_hover_thickness }};
-    --bg: {{ a.colors.light.bg }};
-    --fg: {{ a.colors.light.fg }};
-    --fg-soft: {{ a.colors.light.fg_soft }};
-    --muted: {{ a.colors.light.muted }};
-    --border: {{ a.colors.light.border }};
-    --accent: {{ a.colors.light.accent }};
-    --accent-hover: {{ a.colors.light.accent_hover }};
-    --link-underline: {{ a.colors.light.link_underline }};
-    --code-bg: {{ a.colors.light.code_bg }};
-    --invert-bg: {{ a.colors.light.invert_bg }};
-    --invert-fg: {{ a.colors.light.invert_fg }};
+    {% assign default_theme = a.themes.paper %}
+    --bg: {{ default_theme.bg }};
+    --fg: {{ default_theme.fg }};
+    --fg-soft: {{ default_theme.fg_soft }};
+    --muted: {{ default_theme.muted }};
+    --border: {{ default_theme.border }};
+    --accent: {{ default_theme.accent }};
+    --accent-hover: {{ default_theme.accent_hover }};
+    --link-underline: {{ default_theme.link_underline }};
+    --code-bg: {{ default_theme.code_bg }};
+    --thumb-bg: {{ default_theme.thumb_bg }};
+    --invert-bg: {{ default_theme.invert_bg }};
+    --invert-fg: {{ default_theme.invert_fg }};
+    color-scheme: {{ default_theme.scheme }};
   }
-  :root[data-theme="dark"] {
-    --bg: {{ a.colors.dark.bg }};
-    --fg: {{ a.colors.dark.fg }};
-    --fg-soft: {{ a.colors.dark.fg_soft }};
-    --muted: {{ a.colors.dark.muted }};
-    --border: {{ a.colors.dark.border }};
-    --accent: {{ a.colors.dark.accent }};
-    --accent-hover: {{ a.colors.dark.accent_hover }};
-    --link-underline: {{ a.colors.dark.link_underline }};
-    --code-bg: {{ a.colors.dark.code_bg }};
-    --invert-bg: {{ a.colors.dark.invert_bg }};
-    --invert-fg: {{ a.colors.dark.invert_fg }};
+  {% for entry in a.themes %}
+  {% assign id = entry[0] %}
+  {% assign th = entry[1] %}
+  :root[data-theme="{{ id }}"] {
+    --bg: {{ th.bg }};
+    --fg: {{ th.fg }};
+    --fg-soft: {{ th.fg_soft }};
+    --muted: {{ th.muted }};
+    --border: {{ th.border }};
+    --accent: {{ th.accent }};
+    --accent-hover: {{ th.accent_hover }};
+    --link-underline: {{ th.link_underline }};
+    --code-bg: {{ th.code_bg }};
+    --thumb-bg: {{ th.thumb_bg }};
+    --invert-bg: {{ th.invert_bg }};
+    --invert-fg: {{ th.invert_fg }};
+    color-scheme: {{ th.scheme }};
   }
+  {% endfor %}
 </style>
 {% else %}
 <style>:root { --accent-base: {{ site.appearance.accent_color | default: '#1d4ed8' }}; }</style>

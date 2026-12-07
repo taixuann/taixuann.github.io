@@ -23,10 +23,40 @@
         {% if site.author.cv and site.author.cv != '' %}<a class="page-link nav-cv" href="{{ site.author.cv | relative_url }}">{{ t.navigation.cv }}</a>{% endif %}
       </div>
       <div class="nav-utility">
-        <button type="button" class="theme-toggle" aria-label="{{ t.accessibility.theme_toggle }}">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
-        </button>
+        <div class="appearance-control">
+          <button type="button" class="appearance-toggle" aria-label="Appearance settings" aria-expanded="false" aria-controls="appearance-popover" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+              <circle cx="9" cy="7" r="2.2" fill="var(--bg)"/>
+              <circle cx="15" cy="17" r="2.2" fill="var(--bg)"/>
+            </svg>
+          </button>
+          <div class="appearance-popover" id="appearance-popover" role="dialog" aria-label="Appearance settings" hidden>
+            <div class="appearance-group">
+              <p class="appearance-label">Theme</p>
+              <div class="appearance-options">
+                {% for entry in site.data.appearance.themes %}
+                  {% assign theme_id = entry[0] %}
+                  {% assign theme_cfg = entry[1] %}
+                  <button type="button" class="appearance-option" data-theme-pick="{{ theme_id }}" aria-pressed="false">
+                    <span class="appearance-swatch" style="background: {{ theme_cfg.swatch }};" aria-hidden="true"></span>
+                    <span>{{ theme_cfg.label }}</span>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="appearance-group">
+              <p class="appearance-label">Background</p>
+              <div class="appearance-options">
+                <button type="button" class="appearance-option" data-bg-pick="off" aria-pressed="false">Off</button>
+                <button type="button" class="appearance-option" data-bg-pick="koi" aria-pressed="false">Koi</button>
+                <button type="button" class="appearance-option" data-bg-pick="ripples" aria-pressed="false">Ripples</button>
+                <button type="button" class="appearance-option" data-bg-pick="field" aria-pressed="false">Field</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </nav>
   </div>

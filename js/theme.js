@@ -1,22 +1,89 @@
 (function () {
+  var THEME_SCHEMES = {
+    paper: 'light',
+    parchment: 'light',
+    ink: 'dark',
+    obsidian: 'dark'
+  };
+
   var root = document.documentElement;
-  var btn = document.querySelector('.theme-toggle');
-  if (!btn) return;
+  var toggleBtn = document.querySelector('.appearance-toggle');
+  var popover = document.getElementById('appearance-popover');
+  var themeButtons = document.querySelectorAll('[data-theme-pick]');
 
-  function current() {
-    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  function currentTheme() {
+    var value = root.getAttribute('data-theme');
+    return THEME_SCHEMES[value] ? value : 'paper';
   }
 
-  function syncGiscus(theme) {
+  function syncButtons(activeTheme) {
+    themeButtons.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-theme-pick') === activeTheme;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
+  function syncGiscus(scheme) {
     var frame = document.querySelector('iframe.giscus-frame');
-    if (!frame) return;
-    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage({ giscus: { setConfig: { theme: scheme } } }, 'https://giscus.app');
   }
 
-  btn.addEventListener('click', function () {
-    var next = current() === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    syncGiscus(next);
+  function applyTheme(nextTheme) {
+    if (!THEME_SCHEMES[nextTheme]) return;
+    var scheme = THEME_SCHEMES[nextTheme];
+
+    var commit = function () {
+      root.setAttribute('data-theme', nextTheme);
+      root.setAttribute('data-color-scheme', scheme);
+      try { localStorage.setItem('theme', nextTheme); } catch (e) {}
+      syncButtons(nextTheme);
+      syncGiscus(scheme);
+      document.dispatchEvent(new CustomEvent('site:themechange', {
+        detail: { theme: nextTheme, scheme: scheme }
+      }));
+    };
+
+    if (typeof document.startViewTransition === 'function') {
+      document.startViewTransition(commit);
+    } else {
+      commit();
+    }
+  }
+
+  function setPopoverOpen(open) {
+    if (!popover || !toggleBtn) return;
+    popover.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (toggleBtn && popover) {
+    toggleBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setPopoverOpen(popover.hidden);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (popover.hidden) return;
+      if (!e.target.closest('.appearance-control')) {
+        setPopoverOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !popover.hidden) {
+        setPopoverOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+
+  themeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-theme-pick'));
+    });
   });
+
+  syncButtons(currentTheme());
 })();

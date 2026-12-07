@@ -7,9 +7,6 @@
   <meta name="theme-color" content="{{ site.appearance.accent_color }}">
   {% include head-preferences.html %}
   <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
   {% include site-assets.html %}
   {% seo %}
   {% feed_meta %}
@@ -24,6 +21,7 @@
   {% endif %}
 </head>
 <body>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
   {% include site-header.html %}
   <main class="page-content">
     <div class="wrapper">{{ content }}</div>

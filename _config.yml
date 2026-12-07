@@ -42,11 +42,10 @@ languages:
       home_url: "/"
 
 appearance:
-  accent_color: "#1d4ed8"
+  accent_color: "#25467a"
   recent_items_on_home: 5
-  background_pattern: "none"
+  ambient_background: "koi"
   theme_mode: "auto"
-  font_style: "default"
 
 plugins:
   - jekyll-feed

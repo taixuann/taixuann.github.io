@@ -4,7 +4,7 @@
 <div class="profile">
   {% if site.author.avatar and site.author.avatar != '' %}<img class="profile-photo" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name }} {{ t.accessibility.profile_photo_suffix }}">{% endif %}
   <div>
-    {% if site.author.name and site.author.name != '' %}<h1>{{ site.author.name }}</h1>{% endif %}
+    {% if site.author.name and site.author.name != '' %}<h1 class="profile-name">{{ site.author.name }}</h1>{% endif %}
     {% if site.author.role and site.author.role != '' %}<p class="profile-role">{{ site.author.role }}</p>{% endif %}
     {% if site.author.education != '' or site.author.location != '' %}<p class="profile-meta">{% if site.author.education and site.author.education != '' %}{{ site.author.education }}{% endif %}{% if site.author.education != '' and site.author.location != '' %}, {% endif %}{% if site.author.location and site.author.location != '' %}{{ site.author.location }}{% endif %}</p>{% endif %}
     <p class="profile-links">

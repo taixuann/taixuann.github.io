@@ -1,13 +1,31 @@
 <script>
   (function () {
     try {
+      var LEGACY = { light: 'paper', dark: 'ink' };
+      var SCHEMES = { paper: 'light', parchment: 'light', ink: 'dark', obsidian: 'dark' };
       var mode = '{{ site.appearance.theme_mode | default: "auto" }}';
       var storedTheme = localStorage.getItem('theme');
-      var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var theme = mode === 'auto' ? (storedTheme || systemTheme) : mode;
+      if (storedTheme && LEGACY[storedTheme]) {
+        storedTheme = LEGACY[storedTheme];
+        localStorage.setItem('theme', storedTheme);
+      }
+      var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'ink' : 'paper';
+      var theme;
+      if (mode === 'auto') {
+        theme = (storedTheme && SCHEMES[storedTheme]) ? storedTheme : systemTheme;
+      } else {
+        theme = LEGACY[mode] || (SCHEMES[mode] ? mode : 'paper');
+      }
 
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-color-scheme', SCHEMES[theme] || 'light');
       document.documentElement.setAttribute('data-theme-mode', mode);
+
+      var defaultBg = '{{ site.appearance.ambient_background | default: "koi" }}';
+      var storedBg = localStorage.getItem('bg-ambient');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var bg = storedBg || (reduced ? 'off' : defaultBg);
+      document.documentElement.setAttribute('data-bg-ambient', bg);
     } catch (error) {}
   })();
 </script>
