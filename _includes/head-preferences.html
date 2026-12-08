@@ -28,7 +28,7 @@
         localStorage.setItem('bg-ambient', 'koi');
       }
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var bg = (storedBg === 'off' || storedBg === 'koi' || storedBg === 'field')
+      var bg = (storedBg === 'off' || storedBg === 'koi' || storedBg === 'field' || storedBg === 'lattice')
         ? storedBg
         : (reduced ? 'off' : defaultBg);
       document.documentElement.setAttribute('data-bg-ambient', bg);

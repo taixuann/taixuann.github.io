@@ -2,7 +2,6 @@ hr {
   display: none;
 }
 
-.site-header,
 .site-footer,
 .comments,
 .about-section h2,
@@ -27,10 +26,20 @@ hr {
 .page-content .wrapper::before {
   content: "";
   position: absolute;
-  inset: -24px -18px;
+  inset: -32px -48px;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--bg) 110px, var(--bg) calc(100% - 110px), transparent);
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent),
+    linear-gradient(180deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 64px, #000 calc(100% - 64px), transparent),
+    linear-gradient(180deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-composite: intersect;
 }
 
 .section-title {
@@ -392,17 +401,19 @@ hr {
   font-family: var(--mono);
   font-size: var(--text-meta);
   line-height: 1;
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg);
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  border-radius: var(--radius-sm, 6px);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
   color: var(--fg-soft);
   cursor: pointer;
+  transition: border-color .2s cubic-bezier(0.23, 1, 0.32, 1), color .2s cubic-bezier(0.23, 1, 0.32, 1), background-color .2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .copy-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .writing-filters {
@@ -505,7 +516,7 @@ hr {
 
 /* Publications list */
 .pub-list {
-  background: var(--bg);
+  background: transparent;
   margin-bottom: 10px;
 }
 
@@ -655,7 +666,7 @@ hr {
 
 /* Text-only Tools list */
 .tools-list {
-  background: var(--bg);
+  background: transparent;
 }
 
 .tool-item {

@@ -70,21 +70,21 @@
   align-items: center;
   justify-content: center;
   padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  border-radius: var(--radius-sm, 6px);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
   color: var(--fg);
   font-family: var(--mono);
   font-size: var(--text-ui, 13px);
   line-height: 1.2;
   text-decoration: none !important;
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+  transition: background-color .2s cubic-bezier(0.23, 1, 0.32, 1), border-color .2s cubic-bezier(0.23, 1, 0.32, 1), color .2s cubic-bezier(0.23, 1, 0.32, 1), transform .16s ease;
 }
 
 .case-study-button:hover,
 .case-study-button:focus-visible {
   border-color: var(--accent);
-  background: var(--code-bg);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: var(--fg);
   text-decoration: none;
 }

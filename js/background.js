@@ -940,10 +940,197 @@
     }
   }
 
+  /* =========================================================
+     Renderer: Lattice (Interactive Hexagonal Crystal / Phonon Lattice)
+     ========================================================= */
+  var latticeState = {
+    atoms: [],
+    bonds: [],
+    waves: [],
+    initialized: false,
+    lastW: 0,
+    lastH: 0
+  };
+
+  function initLattice() {
+    if (latticeState.initialized && Math.abs(latticeState.lastW - width) < 4 && Math.abs(latticeState.lastH - height) < 4) {
+      return;
+    }
+    latticeState.initialized = true;
+    latticeState.lastW = width;
+    latticeState.lastH = height;
+    latticeState.atoms = [];
+    latticeState.bonds = [];
+
+    var a = 36;
+    var rowStep = a * Math.sqrt(3);
+    var colStep = a * 1.5;
+    var colsCount = Math.ceil(width / colStep) + 3;
+    var rowsCount = Math.ceil(height / rowStep) + 3;
+    var indexByKey = {};
+
+    function addAtom(gx, gy, sub, key) {
+      var idx = latticeState.atoms.length;
+      latticeState.atoms.push({
+        bx: gx,
+        by: gy,
+        x: gx,
+        y: gy,
+        ox: 0,
+        oy: 0,
+        vx: 0,
+        vy: 0,
+        sub: sub,
+        phase: (gx * 0.025 + gy * 0.03)
+      });
+      indexByKey[key] = idx;
+      return idx;
+    }
+
+    for (var c = -1; c < colsCount; c++) {
+      var x = c * colStep;
+      var yOffset = (c & 1) ? rowStep * 0.5 : 0;
+      for (var r = -1; r < rowsCount; r++) {
+        var y = r * rowStep + yOffset;
+        addAtom(x, y, 0, c + ':' + r + ':A');
+        addAtom(x + a * 0.5, y + rowStep * 0.5, 1, c + ':' + r + ':B');
+      }
+    }
+
+    /* Connect nearest honeycomb neighbors (distance ~ a) */
+    var maxDist2 = (a * 1.18) * (a * 1.18);
+    for (var i = 0; i < latticeState.atoms.length; i++) {
+      var a1 = latticeState.atoms[i];
+      if (a1.sub !== 0) continue;
+      for (var j = 0; j < latticeState.atoms.length; j++) {
+        var a2 = latticeState.atoms[j];
+        if (a2.sub !== 1) continue;
+        var dx = a1.bx - a2.bx;
+        var dy = a1.by - a2.by;
+        if (dx * dx + dy * dy <= maxDist2) {
+          latticeState.bonds.push([i, j]);
+        }
+      }
+    }
+  }
+
+  function drawLatticeMode(t) {
+    initLattice();
+    var dark = isDarkScheme();
+    var atoms = latticeState.atoms;
+    var bonds = latticeState.bonds;
+
+    /* 1. Step radial phonon wave packets */
+    for (var w = latticeState.waves.length - 1; w >= 0; w--) {
+      var wv = latticeState.waves[w];
+      wv.r += 5.4;
+      wv.alpha *= 0.962;
+      if (wv.r > wv.maxR || wv.alpha < 0.01) {
+        latticeState.waves.splice(w, 1);
+      }
+    }
+
+    /* 2. Step spring-damped atom physics + thermal breathing */
+    for (var i = 0; i < atoms.length; i++) {
+      var at = atoms[i];
+      var breathX = Math.sin(t * 0.0011 + at.phase) * 1.1;
+      var breathY = Math.cos(t * 0.0009 + at.phase * 1.3) * 1.1;
+
+      /* Spring restoring force toward equilibrium */
+      at.vx += -at.ox * 0.09;
+      at.vy += -at.oy * 0.09;
+
+      /* Pointer elastic perturbation */
+      if (pointer.active) {
+        var pdx = at.bx - pointer.x;
+        var pdy = at.by - pointer.y;
+        var pdist = Math.hypot(pdx, pdy);
+        if (pdist > 1 && pdist < 155) {
+          var force = (1 - pdist / 155) * (pointer.down ? 1.8 : 0.72);
+          at.vx += (pdx / pdist) * force;
+          at.vy += (pdy / pdist) * force;
+        }
+      }
+
+      /* Radial phonon wave packet impulse */
+      for (var w2 = 0; w2 < latticeState.waves.length; w2++) {
+        var wv2 = latticeState.waves[w2];
+        var wdx = at.bx - wv2.x;
+        var wdy = at.by - wv2.y;
+        var wdist = Math.hypot(wdx, wdy);
+        var band = Math.abs(wdist - wv2.r);
+        if (band < 36 && wdist > 1) {
+          var wf = (1 - band / 36) * 1.45 * wv2.alpha * 2.1;
+          at.vx += (wdx / wdist) * wf;
+          at.vy += (wdy / wdist) * wf;
+        }
+      }
+
+      at.vx *= 0.84;
+      at.vy *= 0.84;
+      at.ox = clamp(at.ox + at.vx, -18, 18);
+      at.oy = clamp(at.oy + at.vy, -18, 18);
+      at.x = at.bx + breathX + at.ox;
+      at.y = at.by + breathY + at.oy;
+    }
+
+    /* 3. Draw honeycomb bonds (illuminated in --accent when strained) */
+    for (var b = 0; b < bonds.length; b++) {
+      var p1 = atoms[bonds[b][0]];
+      var p2 = atoms[bonds[b][1]];
+      var strain = (Math.hypot(p1.ox, p1.oy) + Math.hypot(p2.ox, p2.oy)) * 0.5;
+      var hot = clamp(strain / 9, 0, 1);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      if (hot > 0.08) {
+        ctx.strokeStyle = rgba(palette.accent, (dark ? 0.20 : 0.18) + hot * 0.36);
+        ctx.lineWidth = 1.0 + hot * 0.9;
+      } else {
+        ctx.strokeStyle = rgba(palette.muted, dark ? 0.17 : 0.16);
+        ctx.lineWidth = 0.95;
+      }
+      ctx.stroke();
+    }
+
+    /* 4. Draw two-sublattice atomic nodes */
+    for (var n = 0; n < atoms.length; n++) {
+      var node = atoms[n];
+      var disp = Math.hypot(node.ox, node.oy);
+      var glow = clamp(disp / 8, 0, 1);
+      var nodeCol = (glow > 0.18 || node.sub === 1) ? palette.accent : palette.fg;
+      var baseAlpha = node.sub === 1 ? (dark ? 0.30 : 0.28) : (dark ? 0.22 : 0.20);
+      var radius = (node.sub === 1 ? 2.2 : 1.75) + glow * 1.4;
+
+      if (glow > 0.15) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, radius * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(palette.accent, glow * 0.18);
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(nodeCol, baseAlpha + glow * 0.38);
+      ctx.fill();
+    }
+
+    /* 5. Draw subtle expanding phonon wave ring */
+    for (var w3 = 0; w3 < latticeState.waves.length; w3++) {
+      var wv3 = latticeState.waves[w3];
+      ctx.beginPath();
+      ctx.arc(wv3.x, wv3.y, wv3.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(palette.accent, wv3.alpha * 0.45);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
+
   var RENDERERS = {
     off: null,
     koi: drawKoiMode,
-    field: drawFieldMode
+    field: drawFieldMode,
+    lattice: drawLatticeMode
   };
 
   function syncButtons(mode) {
@@ -1022,6 +1209,8 @@
       }
     } else if (activeMode === 'field') {
       fieldState.pulses.push({ x: cx, y: cy, r: 8, maxR: 280, alpha: 0.48 });
+    } else if (activeMode === 'lattice') {
+      latticeState.waves.push({ x: cx, y: cy, r: 6, maxR: 460, alpha: 0.48 });
     }
   }, { passive: true });
 
