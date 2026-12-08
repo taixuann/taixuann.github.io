@@ -13,7 +13,7 @@
 
   function currentTheme() {
     var value = root.getAttribute('data-theme');
-    return THEME_SCHEMES[value] ? value : 'paper';
+    return THEME_SCHEMES[value] ? value : 'parchment';
   }
 
   function syncButtons(activeTheme) {

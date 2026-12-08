@@ -9,12 +9,12 @@
         storedTheme = LEGACY[storedTheme];
         localStorage.setItem('theme', storedTheme);
       }
-      var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'ink' : 'paper';
+      var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'obsidian' : 'parchment';
       var theme;
       if (mode === 'auto') {
         theme = (storedTheme && SCHEMES[storedTheme]) ? storedTheme : systemTheme;
       } else {
-        theme = LEGACY[mode] || (SCHEMES[mode] ? mode : 'paper');
+        theme = LEGACY[mode] || (SCHEMES[mode] ? mode : 'parchment');
       }
 
       document.documentElement.setAttribute('data-theme', theme);
