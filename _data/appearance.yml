@@ -3,7 +3,7 @@
 
 layout:
   max_width: "900px"
-  prose_max_width: "66ch"
+  prose_max_width: "100%"
   padding_x: "30px"
   radius_sm: "6px"
   radius_pill: "999px"
@@ -17,7 +17,7 @@ fonts:
 typography:
   base_size: "16px"
   base_line_height: "1.65"
-  prose_align: "left"
+  prose_align: "justify"
   intro_size: "17px"
   h1_size: "36px"
   h1_weight: "500"

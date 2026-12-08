@@ -449,7 +449,8 @@ hr {
 .page-intro,
 .case-study-body p,
 .case-study-body li {
-  text-align: var(--prose-align, left);
+  text-align: var(--prose-align, justify);
+  hyphens: auto;
 }
 
 .about-text p,
