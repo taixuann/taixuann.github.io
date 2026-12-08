@@ -16,7 +16,7 @@
   var rafId = 0;
   var activeMode = 'off';
   var palette = null;
-  var pointer = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, active: false };
+  var pointer = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, active: false, down: false };
   var lastScrollY = window.scrollY || 0;
   var lastScrollSpawn = 0;
 
@@ -642,47 +642,126 @@
   }
 
   /* =========================================================
-     Renderer: Ripples (Pure 2D Shallow Water Wave Simulation)
+     Renderer: Field (Coulomb Dipole + Vector Needle Lattice + Carriers)
      ========================================================= */
-  function drawRipplesMode(t) {
-    stepWater(t);
-    renderWater();
+  var fieldState = {
+    poles: [],
+    carriers: [],
+    pulses: [],
+    initialized: false,
+    lastW: 0,
+    lastH: 0
+  };
+
+  function buildFieldPoles() {
+    var m = marginWidth();
+    var wide = m >= 90;
+    var leftX = wide ? m * 0.5 : width * 0.16;
+    var rightX = wide ? width - m * 0.5 : width * 0.84;
+
+    if (wide) {
+      fieldState.poles = [
+        { baseX: leftX, baseY: height * 0.28, x: leftX, y: height * 0.28, q: 1.0, phase: 0.2, rx: 18, ry: 22 },
+        { baseX: leftX, baseY: height * 0.72, x: leftX, y: height * 0.72, q: -1.0, phase: 2.1, rx: 18, ry: 22 },
+        { baseX: rightX, baseY: height * 0.70, x: rightX, y: height * 0.70, q: 1.0, phase: 1.3, rx: 18, ry: 22 },
+        { baseX: rightX, baseY: height * 0.30, x: rightX, y: height * 0.30, q: -1.0, phase: 3.4, rx: 18, ry: 22 }
+      ];
+    } else {
+      fieldState.poles = [
+        { baseX: leftX, baseY: height * 0.32, x: leftX, y: height * 0.32, q: 0.9, phase: 0.4, rx: 14, ry: 18 },
+        { baseX: rightX, baseY: height * 0.68, x: rightX, y: height * 0.68, q: -0.9, phase: 2.3, rx: 14, ry: 18 }
+      ];
+    }
   }
 
-  /* =========================================================
-     Renderer: Field (Charge-Transport Field Lines & Carriers)
-     ========================================================= */
-  var fieldState = { carriers: [], pulses: [], initialized: false };
+  function spawnCarrier(c) {
+    var posPoles = [];
+    for (var i = 0; i < fieldState.poles.length; i++) {
+      if (fieldState.poles[i].q > 0) posPoles.push(fieldState.poles[i]);
+    }
+    var usePole = posPoles.length > 0 && Math.random() < 0.72;
+    if (usePole) {
+      var p = posPoles[(Math.random() * posPoles.length) | 0];
+      var a = Math.random() * Math.PI * 2;
+      var rad = 14 + Math.random() * 14;
+      c.x = p.x + Math.cos(a) * rad;
+      c.y = p.y + Math.sin(a) * rad;
+    } else {
+      c.x = pickMarginX();
+      c.y = Math.random() * height;
+    }
+    c.vx = 0;
+    c.vy = 0;
+    c.trail = [];
+    c.age = 0;
+    c.maxAge = 240 + Math.random() * 220;
+  }
 
   function initField() {
-    if (fieldState.initialized) return;
-    fieldState.initialized = true;
-    fieldState.carriers = [];
-    for (var i = 0; i < 22; i++) {
-      fieldState.carriers.push({
-        x: pickMarginX(),
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: -0.32 - Math.random() * 0.28,
-        r: 2.5 + Math.random() * 1.5,
-        accent: i % 2 === 0,
-        trail: []
-      });
+    if (fieldState.initialized && Math.abs(fieldState.lastW - width) < 4 && Math.abs(fieldState.lastH - height) < 4) {
+      return;
     }
+    fieldState.initialized = true;
+    fieldState.lastW = width;
+    fieldState.lastH = height;
+    buildFieldPoles();
+    fieldState.carriers = [];
+    for (var i = 0; i < 50; i++) {
+      var c = { r: 2.1 + Math.random() * 1.4, accent: i % 2 === 0, trail: [] };
+      spawnCarrier(c);
+      c.age = Math.random() * c.maxAge;
+      fieldState.carriers.push(c);
+    }
+  }
+
+  function evalCoulombField(x, y) {
+    var ex = 0;
+    var ey = 0;
+    var eps = 900;
+    for (var i = 0; i < fieldState.poles.length; i++) {
+      var p = fieldState.poles[i];
+      var dx = x - p.x;
+      var dy = y - p.y;
+      var d2 = dx * dx + dy * dy + eps;
+      var inv = p.q / (d2 * Math.sqrt(d2));
+      ex += dx * inv;
+      ey += dy * inv;
+    }
+    if (pointer.active) {
+      var qProbe = pointer.down ? 3.8 : -1.8;
+      var pdx = x - pointer.x;
+      var pdy = y - pointer.y;
+      var pd2 = pdx * pdx + pdy * pdy + 1100;
+      var pinv = qProbe / (pd2 * Math.sqrt(pd2));
+      ex += pdx * pinv;
+      ey += pdy * pinv;
+    }
+    return { ex: ex, ey: ey };
   }
 
   function drawFieldMode(t) {
     initField();
     var m = marginWidth();
+    var wide = m >= 90;
     var dark = isDarkScheme();
+    var posRgb = dark ? [255, 140, 96] : [224, 98, 58];
+    var negRgb = palette.accent;
 
-    /* Electromagnetic click pulse rings */
-    for (var p = fieldState.pulses.length - 1; p >= 0; p--) {
-      var pu = fieldState.pulses[p];
+    /* 1. Breathe dipole poles in calm figure-eight orbits */
+    for (var i = 0; i < fieldState.poles.length; i++) {
+      var p = fieldState.poles[i];
+      var s = t * 0.00038 + p.phase;
+      p.x = p.baseX + Math.sin(s) * p.rx;
+      p.y = p.baseY + Math.sin(s * 2) * p.ry;
+    }
+
+    /* 2. Expanding equipotential click pulse rings */
+    for (var puIdx = fieldState.pulses.length - 1; puIdx >= 0; puIdx--) {
+      var pu = fieldState.pulses[puIdx];
       pu.r += 4.2;
       pu.alpha *= 0.955;
       if (pu.r > pu.maxR || pu.alpha < 0.01) {
-        fieldState.pulses.splice(p, 1);
+        fieldState.pulses.splice(puIdx, 1);
         continue;
       }
       ctx.beginPath();
@@ -690,101 +769,173 @@
       ctx.strokeStyle = rgba(palette.accent, pu.alpha);
       ctx.lineWidth = 1.4;
       ctx.stroke();
-    }
 
-    /* Curved electric field lines in margins (bend around pointer) */
-    for (var side = 0; side < 2; side++) {
-      var baseX = side === 0 ? Math.max(46, m * 0.48) : width - Math.max(46, m * 0.48);
-      for (var k = 0; k < 4; k++) {
+      if (pu.r > 24) {
         ctx.beginPath();
-        var offset = (k - 1.5) * 28;
-        for (var y = 0; y <= height; y += 22) {
-          var wave = Math.sin(y * 0.0055 + t * 0.00045 + k * 0.9) * 18;
-          var x = baseX + offset + wave;
-          if (pointer.active) {
-            var pdx = x - pointer.x;
-            var pdy = y - pointer.y;
-            var pdist = Math.hypot(pdx, pdy);
-            if (pdist > 1 && pdist < 180) {
-              var bend = Math.pow(1 - pdist / 180, 1.5) * 34;
-              x += (pdx / pdist) * bend;
-            }
-          }
-          if (y === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = rgba(k % 2 === 0 ? palette.accent : palette.muted, dark ? 0.22 : 0.20);
-        ctx.lineWidth = k % 2 === 0 ? 1.5 : 1.25;
+        ctx.arc(pu.x, pu.y, pu.r * 0.65, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(posRgb, pu.alpha * 0.65);
+        ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
 
-    /* Glowing charge carriers with radial halo and motion trail */
-    for (var i = 0; i < fieldState.carriers.length; i++) {
-      var c = fieldState.carriers[i];
-      if (pointer.active) {
-        var dx = c.x - pointer.x;
-        var dy = c.y - pointer.y;
-        var dist = Math.hypot(dx, dy);
-        if (dist > 1 && dist < 160) {
-          var push = (160 - dist) / 160 * 0.65;
-          c.x += (dx / dist) * push;
-          c.y += (dy / dist) * push;
+    /* 3. Interactive Vector-Needle Lattice in margins */
+    var step = 36;
+    var needleHalf = 6;
+    for (var gx = step * 0.5; gx < width; gx += step) {
+      if (wide && gx > m + 12 && gx < width - m - 12) continue;
+      for (var gy = step * 0.5; gy < height; gy += step) {
+        var fVec = evalCoulombField(gx, gy);
+        var mag = Math.hypot(fVec.ex, fVec.ey);
+        if (mag < 1e-8) continue;
+        var ux = fVec.ex / mag;
+        var uy = fVec.ey / mag;
+
+        var nearCursor = pointer.active ? Math.max(0, 1 - Math.hypot(gx - pointer.x, gy - pointer.y) / 200) : 0;
+        var strengthAlpha = clamp(mag * 42000, 0.09, 0.24) + nearCursor * 0.18;
+        var needleCol = pointer.down && nearCursor > 0.1 ? posRgb : palette.muted;
+
+        ctx.beginPath();
+        ctx.moveTo(gx - ux * needleHalf, gy - uy * needleHalf);
+        ctx.lineTo(gx + ux * needleHalf, gy + uy * needleHalf);
+        ctx.strokeStyle = rgba(needleCol, strengthAlpha);
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(gx + ux * needleHalf, gy + uy * needleHalf, 1.15, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(nearCursor > 0.2 ? palette.accent : palette.fg, strengthAlpha * 1.15);
+        ctx.fill();
+      }
+    }
+
+    /* 4. Dynamic RK2 Field Streamlines from positive poles */
+    var streamCount = 8;
+    var stepSize = 10;
+    var maxSteps = 34;
+    ctx.lineWidth = 1.15;
+    for (var pIdx = 0; pIdx < fieldState.poles.length; pIdx++) {
+      var src = fieldState.poles[pIdx];
+      if (src.q <= 0) continue;
+      for (var k = 0; k < streamCount; k++) {
+        var ang = (k / streamCount) * Math.PI * 2 + 0.2;
+        var sx = src.x + Math.cos(ang) * 14;
+        var sy = src.y + Math.sin(ang) * 14;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        for (var st = 0; st < maxSteps; st++) {
+          var k1 = evalCoulombField(sx, sy);
+          var m1 = Math.hypot(k1.ex, k1.ey);
+          if (m1 < 1e-8) break;
+          var mx = sx + (k1.ex / m1) * (stepSize * 0.5);
+          var my = sy + (k1.ey / m1) * (stepSize * 0.5);
+          var k2 = evalCoulombField(mx, my);
+          var m2 = Math.hypot(k2.ex, k2.ey);
+          if (m2 < 1e-8) break;
+          sx += (k2.ex / m2) * stepSize;
+          sy += (k2.ey / m2) * stepSize;
+          ctx.lineTo(sx, sy);
+
+          if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) break;
+          var hitSink = false;
+          for (var s2 = 0; s2 < fieldState.poles.length; s2++) {
+            var sink = fieldState.poles[s2];
+            if (sink.q < 0 && Math.hypot(sx - sink.x, sy - sink.y) < 14) {
+              hitSink = true;
+              break;
+            }
+          }
+          if (hitSink) break;
         }
+        ctx.strokeStyle = rgba(palette.accent, dark ? 0.17 : 0.15);
+        ctx.stroke();
+      }
+    }
+
+    /* 5. Soft glowing pole halos (+ coral/amber, - accent) */
+    for (var hIdx = 0; hIdx < fieldState.poles.length; hIdx++) {
+      var hp = fieldState.poles[hIdx];
+      var poleRgb = hp.q > 0 ? posRgb : negRgb;
+      var halo = ctx.createRadialGradient(hp.x, hp.y, 0, hp.x, hp.y, 34);
+      halo.addColorStop(0, rgba(poleRgb, dark ? 0.28 : 0.24));
+      halo.addColorStop(1, rgba(poleRgb, 0));
+      ctx.beginPath();
+      ctx.arc(hp.x, hp.y, 34, 0, Math.PI * 2);
+      ctx.fillStyle = halo;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(hp.x, hp.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(poleRgb, 0.52);
+      ctx.fill();
+    }
+
+    /* 6. Flowing charge carriers with tapered trails */
+    for (var cIdx = 0; cIdx < fieldState.carriers.length; cIdx++) {
+      var c = fieldState.carriers[cIdx];
+      c.age += 1;
+      var cf = evalCoulombField(c.x, c.y);
+      var cmag = Math.hypot(cf.ex, cf.ey);
+      if (cmag > 1e-8) {
+        var speedBoost = clamp(cmag * 90000, 0.65, 2.4);
+        c.vx = (cf.ex / cmag) * speedBoost;
+        c.vy = (cf.ey / cmag) * speedBoost;
       }
 
-      for (var puIdx = 0; puIdx < fieldState.pulses.length; puIdx++) {
-        var pulse = fieldState.pulses[puIdx];
+      for (var puIdx2 = 0; puIdx2 < fieldState.pulses.length; puIdx2++) {
+        var pulse = fieldState.pulses[puIdx2];
         var qx = c.x - pulse.x;
         var qy = c.y - pulse.y;
         var qd = Math.hypot(qx, qy);
-        if (Math.abs(qd - pulse.r) < 36 && qd > 1) {
-          c.x += (qx / qd) * 1.4;
-          c.y += (qy / qd) * 1.4 - 0.6;
+        if (Math.abs(qd - pulse.r) < 40 && qd > 1) {
+          c.vx += (qx / qd) * 2.2;
+          c.vy += (qy / qd) * 2.2;
         }
       }
 
-      c.x += c.vx + Math.sin(t * 0.0008 + i) * 0.14;
+      c.x += c.vx;
       c.y += c.vy;
-
       c.trail.push({ x: c.x, y: c.y });
-      if (c.trail.length > 6) c.trail.shift();
+      if (c.trail.length > 7) c.trail.shift();
 
-      if (c.y < -24) {
-        c.y = height + 24;
-        c.x = pickMarginX();
-        c.trail = [];
+      var dead = c.age > c.maxAge || c.x < -30 || c.x > width + 30 || c.y < -30 || c.y > height + 30;
+      if (!dead) {
+        for (var sp = 0; sp < fieldState.poles.length; sp++) {
+          if (fieldState.poles[sp].q < 0 && Math.hypot(c.x - fieldState.poles[sp].x, c.y - fieldState.poles[sp].y) < 12) {
+            dead = true;
+            break;
+          }
+        }
       }
-      if (c.x < -24) c.x = width + 24;
-      if (c.x > width + 24) c.x = -24;
+      if (dead) {
+        spawnCarrier(c);
+        continue;
+      }
 
-      var col = c.accent ? palette.accent : palette.fg;
-
-      /* Motion trail */
+      var col = c.accent ? palette.accent : posRgb;
       if (c.trail.length > 1) {
         for (var tr = 1; tr < c.trail.length; tr++) {
+          var frac = tr / c.trail.length;
           ctx.beginPath();
           ctx.moveTo(c.trail[tr - 1].x, c.trail[tr - 1].y);
           ctx.lineTo(c.trail[tr].x, c.trail[tr].y);
-          ctx.strokeStyle = rgba(col, (tr / c.trail.length) * 0.22);
-          ctx.lineWidth = c.r * 0.7;
+          ctx.strokeStyle = rgba(col, frac * 0.28);
+          ctx.lineWidth = c.r * frac * 0.9;
           ctx.stroke();
         }
       }
 
-      /* Soft radial halo */
-      var grad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r * 3.4);
-      grad.addColorStop(0, rgba(col, 0.34));
-      grad.addColorStop(1, rgba(col, 0));
+      var cGrad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.r * 3.2);
+      cGrad.addColorStop(0, rgba(col, 0.36));
+      cGrad.addColorStop(1, rgba(col, 0));
       ctx.beginPath();
-      ctx.arc(c.x, c.y, c.r * 3.4, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
+      ctx.arc(c.x, c.y, c.r * 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = cGrad;
       ctx.fill();
 
-      /* Core carrier dot */
       ctx.beginPath();
       ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      ctx.fillStyle = rgba(col, 0.58);
+      ctx.fillStyle = rgba(col, 0.65);
       ctx.fill();
     }
   }
@@ -792,7 +943,6 @@
   var RENDERERS = {
     off: null,
     koi: drawKoiMode,
-    ripples: drawRipplesMode,
     field: drawFieldMode
   };
 
@@ -853,6 +1003,10 @@
   window.addEventListener('pointerdown', function (e) {
     var cx = e.clientX;
     var cy = e.clientY;
+    pointer.down = true;
+    pointer.x = cx;
+    pointer.y = cy;
+    pointer.active = true;
     if (activeMode === 'koi') {
       dropWave(cx, cy, 70, 4);
       koiState.splashes.push({ x: cx, y: cy, r: 5, alpha: 0.42 });
@@ -866,11 +1020,17 @@
           koiState.splashes.push({ x: f.x, y: f.y, r: 6, alpha: 0.36 });
         }
       }
-    } else if (activeMode === 'ripples') {
-      dropWave(cx, cy, 70, 4);
     } else if (activeMode === 'field') {
-      fieldState.pulses.push({ x: cx, y: cy, r: 6, maxR: 260, alpha: 0.42 });
+      fieldState.pulses.push({ x: cx, y: cy, r: 8, maxR: 280, alpha: 0.48 });
     }
+  }, { passive: true });
+
+  window.addEventListener('pointerup', function () {
+    pointer.down = false;
+  }, { passive: true });
+
+  window.addEventListener('pointercancel', function () {
+    pointer.down = false;
   }, { passive: true });
 
   window.addEventListener('pointermove', function (e) {
@@ -880,10 +1040,8 @@
     pointer.y = e.clientY;
     pointer.active = true;
 
-    if (activeMode === 'koi' || activeMode === 'ripples') {
-      wakeLine(pointer.prevX, pointer.prevY, pointer.x, pointer.y, 18, 2);
-    }
     if (activeMode === 'koi') {
+      wakeLine(pointer.prevX, pointer.prevY, pointer.x, pointer.y, 18, 2);
       for (var i = 0; i < koiState.fish.length; i++) {
         var f = koiState.fish[i];
         var dist = Math.hypot(f.x - pointer.x, f.y - pointer.y);
@@ -901,7 +1059,7 @@
     var delta = Math.abs(nowY - lastScrollY);
     lastScrollY = nowY;
     var now = performance.now();
-    if ((activeMode === 'koi' || activeMode === 'ripples') && delta > 6 && now - lastScrollSpawn > 90) {
+    if (activeMode === 'koi' && delta > 6 && now - lastScrollSpawn > 90) {
       lastScrollSpawn = now;
       dropWave(pickMarginX(), (0.15 + Math.random() * 0.7) * height, clamp(delta * 0.55, 14, 34), 2);
     }
@@ -916,6 +1074,7 @@
   resize();
   readPalette();
   var initial = root.getAttribute('data-bg-ambient') || 'koi';
+  if (initial === 'ripples') initial = 'koi';
   activeMode = Object.prototype.hasOwnProperty.call(RENDERERS, initial) ? initial : 'koi';
   syncButtons(activeMode);
   startLoop();

@@ -32,7 +32,7 @@
               <circle cx="15" cy="17" r="2.2" fill="var(--bg)"/>
             </svg>
           </button>
-          <div class="appearance-popover" id="appearance-popover" role="dialog" aria-label="Appearance settings" hidden>
+          <div class="appearance-popover" id="appearance-popover" role="dialog" aria-label="Appearance settings" aria-hidden="true">
             <div class="appearance-group">
               <p class="appearance-label">Theme</p>
               <div class="appearance-options">
@@ -40,7 +40,7 @@
                   {% assign theme_id = entry[0] %}
                   {% assign theme_cfg = entry[1] %}
                   <button type="button" class="appearance-option" data-theme-pick="{{ theme_id }}" aria-pressed="false">
-                    <span class="appearance-swatch" style="background: {{ theme_cfg.swatch }};" aria-hidden="true"></span>
+                    <span class="appearance-swatch" style="background: linear-gradient(135deg, {{ theme_cfg.bg }} 50%, {{ theme_cfg.accent }} 50%);" aria-hidden="true"></span>
                     <span>{{ theme_cfg.label }}</span>
                   </button>
                 {% endfor %}
@@ -48,11 +48,10 @@
             </div>
             <div class="appearance-group">
               <p class="appearance-label">Background</p>
-              <div class="appearance-options">
-                <button type="button" class="appearance-option" data-bg-pick="off" aria-pressed="false">Off</button>
-                <button type="button" class="appearance-option" data-bg-pick="koi" aria-pressed="false">Koi</button>
-                <button type="button" class="appearance-option" data-bg-pick="ripples" aria-pressed="false">Ripples</button>
-                <button type="button" class="appearance-option" data-bg-pick="field" aria-pressed="false">Field</button>
+              <div class="appearance-segmented" role="group" aria-label="Ambient background mode">
+                <button type="button" class="appearance-seg-btn" data-bg-pick="off" aria-pressed="false">Off</button>
+                <button type="button" class="appearance-seg-btn" data-bg-pick="koi" aria-pressed="false">Koi</button>
+                <button type="button" class="appearance-seg-btn" data-bg-pick="field" aria-pressed="false">Field</button>
               </div>
             </div>
           </div>

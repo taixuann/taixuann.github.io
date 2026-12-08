@@ -23,8 +23,14 @@
 
       var defaultBg = '{{ site.appearance.ambient_background | default: "koi" }}';
       var storedBg = localStorage.getItem('bg-ambient');
+      if (storedBg === 'ripples') {
+        storedBg = 'koi';
+        localStorage.setItem('bg-ambient', 'koi');
+      }
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var bg = storedBg || (reduced ? 'off' : defaultBg);
+      var bg = (storedBg === 'off' || storedBg === 'koi' || storedBg === 'field')
+        ? storedBg
+        : (reduced ? 'off' : defaultBg);
       document.documentElement.setAttribute('data-bg-ambient', bg);
     } catch (error) {}
   })();

@@ -52,27 +52,32 @@
     }
   }
 
+  function isPopoverOpen() {
+    return popover && popover.classList.contains('is-open');
+  }
+
   function setPopoverOpen(open) {
     if (!popover || !toggleBtn) return;
-    popover.hidden = !open;
+    popover.classList.toggle('is-open', open);
+    popover.setAttribute('aria-hidden', open ? 'false' : 'true');
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   if (toggleBtn && popover) {
     toggleBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      setPopoverOpen(popover.hidden);
+      setPopoverOpen(!isPopoverOpen());
     });
 
     document.addEventListener('click', function (e) {
-      if (popover.hidden) return;
+      if (!isPopoverOpen()) return;
       if (!e.target.closest('.appearance-control')) {
         setPopoverOpen(false);
       }
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !popover.hidden) {
+      if (e.key === 'Escape' && isPopoverOpen()) {
         setPopoverOpen(false);
         toggleBtn.focus();
       }
