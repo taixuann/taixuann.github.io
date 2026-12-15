@@ -14,7 +14,7 @@ navigation:
   cv: "CV"
 
 about:
-  - "I am a materials science graduate from the University of Science and Technology of Hanoi (USTH), currently applying to PhD programs. I study how interfacial processes and material composition govern charge transport, and how conductive states form and relax."
+  - "I am a materials science graduate from the University of Science and Technology of Hanoi (USTH), currently applying to PhD programs. I work mainly on electronic devices, from materials and interfacial charge transport to building measurement hardware, and I am learning more about circuit design."
   - "Alongside experimental and simulation work, I build small research tools (RawView, rstack) with AI as a copilot so routine data and formatting work stays out of the way of experimental thinking."
 
 about_page:
@@ -32,7 +32,7 @@ about_page:
         - "Along the way, I have had the chance to work across modeling, hardware, and devices: simulating [plasmonic nanoparticle arrays](/entries/plasmonic-structures/), building a [modular low-temperature cryostat](/entries/low-temperature-cryostat-system/), and studying [volatile switching in protonated polydopamine junctions](/publications/) at LAMA (USTH) and during a research visit at GTIIT. You can see the full timeline under [Experience](/#experience) and my manuscript under [Publications](/publications/)."
     - title: "Research interests"
       paragraphs:
-        - "Those projects led me to a simple question that still drives my work: how interfacial processes and material composition govern charge transport, how conductive states form and relax, and how to turn that understanding into reliable devices."
+        - "Those projects shaped what I want to keep working on: understanding how materials and interfaces behave inside real electronic devices, turning that into reliable device behavior, and learning more about circuits so I can connect device physics with working hardware."
     - title: "Tools and writing"
       paragraphs:
         - "Outside experiments, I build small tools such as [RawView](/entries/raw-viewer/) and [rstack](/entries/rstack/) for my own workflow so routine data and formatting tasks stay out of the way of thinking. You can explore them under [Tools](/work/), read the note on [Why I Build Small Research Tools](/entries/why-i-build/) under [Writing](/writing/), or reach out via [Contact](/contact/)."
@@ -55,7 +55,7 @@ home:
 
 contact_page:
   title: "Contact"
-  intro: "Reach out by email or find me on GitHub and LinkedIn."
+  intro: "Reach out by email or find me on GitHub."
 
 publications:
   pdf: "PDF"

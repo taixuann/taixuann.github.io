@@ -1,6 +1,6 @@
 locale: "en-US"
 title: "Tai Nguyen Xuan"
-description: "Materials science researcher working on interfacial charge transport, protonated polydopamine junctions, low-temperature instrumentation, and small research tools."
+description: "Materials science researcher working on electronic devices, charge transport, low-temperature instrumentation, and small research tools, while learning more about circuit design."
 url: "https://taixuann.github.io"
 baseurl: ""
 repository: "taixuann/taixuann.github.io"
@@ -30,7 +30,7 @@ author:
   avatar: "/images/profile.jpg"
   cv: "/files/Nguyen-Xuan-Tai_academic-cv.pdf"
   github: "https://github.com/taixuann"
-  linkedin: "https://www.linkedin.com/in/tai-nguyen-xuan/"
+  linkedin: ""
   scholar: ""
   orcid: ""
 
