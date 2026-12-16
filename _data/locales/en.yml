@@ -15,7 +15,7 @@ navigation:
 
 about:
   - "I am a materials science graduate from the University of Science and Technology of Hanoi (USTH), currently applying to PhD programs."
-  - "Alongside experimental and simulation work, I build small research tools (RawView, rstack) with AI as a copilot so routine data and formatting work stays out of the way of experimental thinking."
+  - "Alongside experimental and simulation work, I build small research tools ([RawView](/entries/raw-viewer/), [rstack](/entries/rstack/)) with AI as a copilot so routine data and formatting work stays out of the way of experimental thinking."
 
 about_page:
   title: "About me"

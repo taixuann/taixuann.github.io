@@ -15,7 +15,7 @@
   </div>
 </div>
 
-<div class="about-text">{% for paragraph in t.about %}<p>{{ paragraph }}</p>{% endfor %}</div>
+<div class="about-text">{% for paragraph in t.about %}{{ paragraph | markdownify }}{% endfor %}</div>
 
 {% include education-list.html %}
 
