@@ -14,7 +14,7 @@ navigation:
   cv: "CV"
 
 about:
-  - "I am a materials science graduate from the University of Science and Technology of Hanoi (USTH), currently applying to PhD programs. I work mainly on electronic devices, from materials and interfacial charge transport to building measurement hardware, and I am learning more about circuit design."
+  - "I am a materials science graduate from the University of Science and Technology of Hanoi (USTH), currently applying to PhD programs."
   - "Alongside experimental and simulation work, I build small research tools (RawView, rstack) with AI as a copilot so routine data and formatting work stays out of the way of experimental thinking."
 
 about_page:
